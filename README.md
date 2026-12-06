@@ -7,7 +7,7 @@ It comes in two parts that share one backend:
 - **Web app.** Paste or upload anything suspicious and get an annotated verdict in English, Hindi or Telugu, with read-aloud.
 - **SecondLook Guard for Android.** It warns you when a scam notification arrives in SMS, WhatsApp or Gmail, and checks every link you tap before it opens.
 
-> **Live demo:** https://secondlook-six.vercel.app · **Android APK:** [secondlook-guard.apk](https://github.com/Jyotirmoy-006/s.promptwar/releases/latest/download/secondlook-guard.apk) ([all releases](../../releases/latest)) · **Video:** `<YouTube link>` (rendered from `video/`)
+> **Live demo:** https://secondlook-six.vercel.app · **Android APK:** [secondlook-guard.apk](https://github.com/Jyotirmoy-006/s.promptwar/releases/latest/download/secondlook-guard.apk) ([all releases](../../releases/latest)) · **Demo video:** `<YouTube link>` (1:52, rendered from `video/` with Remotion; narration by the open-source Kokoro voice model)
 
 ![SecondLook home](docs/screens/home.png)
 

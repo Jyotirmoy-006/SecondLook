@@ -17,7 +17,8 @@ export function SiteFootage({ from, to, label, zoom = [1, 1.08], origin = "50% 3
   const frame = useCurrentFrame();
   const { durationInFrames, fps } = useVideoConfig();
   const start = marks[from] + lead;
-  const end = marks[to];
+  // Marks are taken a moment after recording starts, so stay clear of the clip end.
+  const end = marks[to] - 0.6;
   const rate = Math.min(2.5, Math.max(0.6, (end - start) / (durationInFrames / fps)));
   const enter = useEnter(0, 18);
   const z = interpolate(frame, [0, durationInFrames], zoom, clamp);
