@@ -53,8 +53,8 @@ export function SiteFootage({ from, to, label, zoom = [1, 1.08], origin = "50% 3
             <div
               style={{
                 position: "absolute",
-                left: 36,
-                bottom: 36,
+                right: 36,
+                top: 30,
                 background: C.ink,
                 color: C.brass2,
                 fontFamily: F.sans,

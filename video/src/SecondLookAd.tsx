@@ -5,6 +5,7 @@ import { linearTiming, TransitionSeries, type TransitionPresentation } from "@re
 import { Fragment, type FC } from "react";
 import { AbsoluteFill, Html5Audio, interpolate, Sequence, staticFile } from "remotion";
 import manifest from "../public/voice/manifest.json";
+import { Captions } from "./captions";
 import { ChapterOverlay, Engine, Privacy, SiteFootage, Trust } from "./demo-scenes";
 import { AiProof, Android, End, Hook, Problem, Reveal } from "./scenes";
 import { CHAPTERS, SCENES, type SceneId } from "./script";
@@ -100,6 +101,7 @@ export const SecondLookAd: FC = () => (
               {hasVoice(s.id) && (
                 <Sequence from={VOICE_DELAY} layout="none">
                   <Html5Audio src={staticFile(`voice/${s.id}.wav`)} volume={1} />
+                  <Captions line={s.line} seconds={durations[s.id]} fps={FPS} />
                 </Sequence>
               )}
             </TransitionSeries.Sequence>
