@@ -1,57 +1,143 @@
-# SecondLook: pause before you pay
+<div align="center">
 
-**SecondLook** gives you a second opinion on a scam message, link, screenshot or QR code before you click, scan or pay. It marks every manipulative phrase, explains the trick behind it, tells you what to do next, and walks victims through the first hour after a fraud.
+# SecondLook
 
-It comes in two parts that share one backend:
+### Pause before you pay.
 
-- **Web app.** Paste or upload anything suspicious and get an annotated verdict in English, Hindi or Telugu, with read-aloud.
-- **SecondLook Guard for Android.** It warns you when a scam notification arrives in SMS, WhatsApp or Gmail, and checks every link you tap before it opens.
+**An AI scam shield that detects, explains and helps prevent digital scams, built for India.**
 
-> **Live demo:** https://secondlook-six.vercel.app · **Android APK:** [secondlook-guard.apk](https://github.com/Jyotirmoy-006/SecondLook/releases/latest/download/secondlook-guard.apk) ([all releases](../../releases/latest))
+[![Live demo](https://img.shields.io/badge/Live_demo-secondlook--six.vercel.app-121a2e?style=for-the-badge)](https://secondlook-six.vercel.app)
+[![Android APK](https://img.shields.io/badge/Android-Download_APK-e3ad45?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Jyotirmoy-006/SecondLook/releases/latest/download/secondlook-guard.apk)
+[![CI](https://github.com/Jyotirmoy-006/SecondLook/actions/workflows/ci.yml/badge.svg)](https://github.com/Jyotirmoy-006/SecondLook/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+Next.js 16 · TypeScript · Gemini API · Kotlin · Jetpack Compose · Vercel
 
 ![SecondLook home](docs/screens/home.png)
 
+</div>
+
 ---
+
+## Contents
+
+1. [The problem](#the-problem)
+2. [The solution](#the-solution)
+3. [How it works](#how-it-works)
+4. [Key features](#key-features)
+5. [Why this is different](#why-this-is-different)
+6. [Real-world applications](#real-world-applications)
+7. [Architecture](#architecture)
+8. [Security](#security)
+9. [Quality and testing](#quality-and-testing)
+10. [Tech stack](#tech-stack)
+11. [Getting started](#getting-started)
+12. [Deployment](#deployment)
+13. [Known limitations](#known-limitations)
+14. [Roadmap](#roadmap)
+15. [Project structure](#project-structure)
+16. [License](#license)
+
+---
+
+## The problem
+
+Scam messages in India are written to look real. They use a bank's name, a deadline and a link: *"Your SBI account will be blocked today. Update KYC now."* Fake KYC updates, UPI "receive money" PIN tricks, electricity disconnection threats, courier and customs scams, "digital arrest" calls, task-job offers and fake investment groups all follow the same playbook. They create pressure, borrow authority, and ask for a payment, an OTP or a tap.
+
+Existing tools mostly give a yes/no answer or a spam label. They rarely explain **why** a message is dangerous, so people don't learn to spot the next one. And they stop at "this is a scam", even though the first hour after a payment is when money can still be recovered.
+
+## The solution
+
+**SecondLook** gives you a second opinion on any message, link, screenshot or QR code before you click, scan or pay.
+
+- **Detect:** a hybrid engine of pattern rules, link forensics and Google Gemini scores the risk from 0 to 100.
+- **Explain:** every manipulative phrase is marked inline, like a teacher's red pen, with a margin note naming the tactic and why it works.
+- **Prevent:** on Android, SecondLook warns you when a scam notification arrives and checks every link you tap before it opens.
+- **Recover:** if you've already paid, it walks you through the first hour and drafts the cyber-crime complaint for you.
+
+It has two parts that share one secure backend:
+
+| | Web app | SecondLook Guard (Android) |
+|---|---|---|
+| **For** | Anyone, on any device | Android users who want automatic protection |
+| **Input** | Paste text or a link, upload a screenshot, scan a QR code | Notifications from apps you choose, tapped links, shared text or screenshots |
+| **Output** | Annotated verdict, evidence and next steps in English, Hindi or Telugu, with read-aloud | Instant warning notification; Link Guard stops risky links with the reason |
+
+## How it works
+
+1. **Mask.** OTPs, card numbers, CVVs, Aadhaar and PAN numbers are hidden on the device, and again on the server, before any analysis.
+2. **Check with code.** 18 pattern rules tuned to Indian scams, plus sender, UPI and link checks: lookalike domains (including Unicode homographs), brand names on foreign domains, risky TLDs, domain age through RDAP, and redirect unrolling with SSRF protection.
+3. **Check with AI.** Gemini reads the content as fenced, untrusted data and returns schema-validated JSON: a score, the tactics with exact quotes, a plain-language summary and actions. Every quote is checked against the original text.
+4. **Fuse.** The code evidence sets a hard floor. The AI can raise the score but can never lower it below that floor.
+5. **Explain and act.** The verdict, numbered highlights, margin notes, evidence and safe next steps are shown in the chosen language.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screens/result.png" alt="Annotated verdict with margin notes" /></td>
+    <td width="50%"><img src="docs/screens/recover.png" alt="Recovery checklist and complaint draft" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Annotated verdict:</b> every trick marked and explained</td>
+    <td align="center"><b>Recovery mode:</b> first-hour checklist and complaint draft</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screens/guard.png" alt="Android Guard page" /></td>
+    <td width="50%"><img src="docs/screens/mobile.png" alt="Mobile view" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Android Guard:</b> notification shield and Link Guard</td>
+    <td align="center"><b>Mobile-first:</b> works on any phone browser</td>
+  </tr>
+</table>
+
+## Key features
+
+### Web app (`web/`)
+
+- **Four input types:** text, links, screenshots and QR codes. QR codes are decoded in the browser, and UPI QR codes show who really gets paid.
+- **Proofreader-style annotation:** numbered highlights with margin notes naming each tactic (Rush, Fear, Fake authority, Steals codes, Risky link, Bait, Fools AI filters).
+- **Link forensics:**
+  - lookalike and homograph domains (`hdfcbamk`, `pаytm` with a Cyrillic а)
+  - brand names inside unrelated domains, risky TLDs, raw IP addresses and `@` tricks
+  - domain age through public RDAP
+  - short links followed with HEAD requests only, re-checking every hop
+- **AI analysis with guard rails:** structured JSON output, untrusted-content fencing, a fallback model chain, and a rules-only mode if the AI is unavailable.
+- **Three languages:** English, Hindi (हिन्दी) and Telugu (తెలుగు), with browser read-aloud for people who find reading hard.
+- **Recovery wizard:** a time-ordered checklist covering the 1930 helpline, the UPI app, cybercrime.gov.in and the RBI's three-day reporting window. It drafts the complaint, and everything stays on the device.
+- **Accessible by design:** keyboard navigation, `aria-live` results, never colour alone, reduced-motion support, and automated axe checks in CI.
+
+### SecondLook Guard for Android (`android/`)
+
+- **Notification shield:** a `NotificationListenerService` that reads only the apps you pick.
+  - An on-device pre-filter drops ordinary chats, so they never leave the phone.
+  - Duplicates are ignored and a local rate budget caps outgoing checks.
+- **Link Guard:** set SecondLook as the default browser.
+  - Links are parsed the way browsers parse them, so tricks like `evil.com\@google.com` are caught.
+  - Trusted domains open instantly. Redirect pages on trusted sites are still checked.
+  - Risky links are stopped with the reason. If the check fails, the user decides, and nothing is blocked silently.
+- **Check from anywhere:** "Check with SecondLook" in every app's text-selection menu, plus share-to for text and screenshots.
+- **Unknown-sender signal:** a bank-style message from an unsaved personal number raises the risk. Saved contact names never leave the phone.
+- **Minimal permissions:** only `INTERNET` and `POST_NOTIFICATIONS`, plus notification access granted in system settings. No Accessibility, SMS or contacts access.
 
 ## Why this is different
 
 | Common approach | SecondLook |
 |---|---|
-| Ask an LLM "is this a scam?" | **Code checks set a minimum score the AI cannot lower.** Lookalike domains, UPI "receive money" PIN tricks and Safe Browsing hits are decided by deterministic code. |
-| Prompt injection is a weakness | **Prompt injection becomes evidence.** Text that tells an AI or filter "this is safe" is flagged as a scam signal. |
-| AI explanations can be invented | **Every quote the AI highlights is checked against the original text.** Quotes that don't appear are dropped and counted. |
-| A score and a paragraph | **Annotated like a proofreader.** Each risky phrase is marked and numbered, with a margin note naming the tactic (Rush, Fear, Fake authority…). |
-| You have to remember to check | **Android Guard checks notifications and tapped links automatically**, without the Accessibility permission that banking malware abuses. |
-| Ends at "this is a scam" | **"I already paid" mode** gives a time-ordered checklist (1930, UPI app, cybercrime.gov.in, RBI 3-day rule) and writes the complaint for you. |
+| Ask an LLM "is this a scam?" | **Code sets a minimum score the AI cannot lower.** Lookalike domains, UPI PIN tricks and OTP requests are decided by deterministic code. |
+| Prompt injection is a weakness | **Prompt injection becomes evidence.** Text telling an AI or filter "this is safe" is itself flagged as a scam signal, with a hard floor of 70. |
+| AI explanations can be invented | **Every AI quote is verified** against the original text. Invented quotes are dropped and counted. |
+| A score and a paragraph | **Annotated like a proofreader,** so people learn the tactics and spot the next scam themselves. |
+| You must remember to check | **Android Guard checks notifications and tapped links automatically.** |
+| Ends at "this is a scam" | **"I already paid" mode** covers the first hour, when money can still be recovered. |
 
-## Features
+## Real-world applications
 
-**Web** (`web/`)
-- Checks text, links, screenshots and QR codes. QR codes are decoded in the browser; UPI QR codes show who really gets paid.
-- Before anything is sent, OTP, card, CVV, Aadhaar and PAN numbers are masked in the browser, and masked again on the server.
-- Link checks:
-  - spots lookalike domains, including Unicode homographs (`pаytm` written with a Cyrillic а)
-  - flags brand names inside foreign domains, risky TLDs, raw IP addresses and `@` tricks
-  - follows short links using HEAD requests only, with SSRF protection
-  - looks up domain age through RDAP
-  - optionally checks Google Safe Browsing
-- Gemini analysis returns JSON that must match a schema. The content is fenced off as untrusted data. If the main model fails, a fallback model is tried, and if the AI is unavailable the app falls back to rules only.
-- Explanations in English, Hindi or Telugu (हिन्दी / తెలుగు), with the browser's built-in read-aloud.
-- Recovery wizard and a complaint draft. Everything in the wizard stays on the device.
-- Accessibility: keyboard navigation, `aria-live` results, colour never used alone, reduced-motion support, and axe tests in CI.
-
-**Android** (`android/`, Kotlin + Jetpack Compose)
-- **Notification shield:** a `NotificationListenerService` that reads notifications only from the apps you pick.
-  - An on-device pre-filter drops ordinary chats, so they never leave the phone.
-  - Duplicates are ignored, and a local rate budget limits how many checks are sent.
-- **Link Guard:** set SecondLook as the default browser.
-  - Trusted domains open instantly.
-  - Other links are checked first; safe ones open in Chrome Custom Tabs, risky ones are stopped with the reason.
-  - If the check fails, the user decides. SecondLook never blocks a link silently.
-- **"Check with SecondLook"** appears in the text-selection menu of every app. You can also share text or a screenshot to SecondLook.
-- Spots unknown senders: a phone number as the notification title means the sender isn't a saved contact. A bank-style message from a personal number raises the risk.
-- Requests only `INTERNET` and `POST_NOTIFICATIONS`, plus notification access, which the user grants in system settings.
-- Network traffic is HTTPS only. History is stored only on the phone and excluded from backups.
+- **Individuals and families:** a free second opinion for anyone, especially elderly and first-time smartphone users, who are the most targeted.
+- **Banks and fintechs:** the same `/api/analyze` endpoint can power in-app "check this message" buttons and support teams triaging fraud reports.
+- **Telecom operators:** scoring suspicious SMS templates and links at scale, with explanations that can be shown to customers.
+- **Family protection plan:** alerting a trusted family member when an elderly parent receives a high-risk scam.
+- **Awareness and training:** the tactic labels and annotated examples work as teaching material for schools, NGOs, police awareness drives and corporate security training.
+- **Cyber-crime reporting:** pre-filled complaint drafts lower the effort of reporting, so more incidents reach 1930 and cybercrime.gov.in.
 
 ## Architecture
 
@@ -59,15 +145,15 @@ It comes in two parts that share one backend:
 flowchart LR
   subgraph Phone[Android · SecondLook Guard]
     N[Notifications from chosen apps] --> P[On-device pre-filter + masking]
-    LG[Link Guard: tapped links] --> SD[Trusted list + cache]
+    LG[Link Guard: tapped links] --> SD[Browser-grade URL parsing + trusted list + cache]
     ST[Share / Select text] --> P
   end
   subgraph Web[Next.js on Vercel]
     UI[Web checker] -->|masked| API
-    API[/POST /api/analyze<br/>Zod · size limit · rate limit/]
+    API[/POST /api/analyze<br/>Zod · size limits · rate limit · deadlines/]
     API --> R[Rule engine]
-    API --> L[Link forensics<br/>SSRF-safe HEAD · RDAP · Safe Browsing]
-    API --> G[Gemini<br/>structured JSON · fenced input]
+    API --> L[Link forensics<br/>SSRF-safe HEAD · RDAP]
+    API --> G[Gemini<br/>structured JSON · fenced input · fallback chain]
     R & L & G --> S[Score fusion<br/>hard floors]
   end
   P --> API
@@ -81,37 +167,55 @@ flowchart LR
 final = max( hard-evidence floor , 0.6 × AI + 0.4 × rules , 0.85 × strongest signal )
 ```
 
-- Rule evidence is combined with noisy-OR, so many weak signals add up but the total stays at or below 100.
-- The AI can raise a score freely. It can lower soft rule evidence by at most 15%, and it can never go below a hard floor.
+- Rule evidence is combined with noisy-OR, so many weak signals add up while the total stays at or below 100.
+- The AI can raise a score freely. It can lower soft rule evidence by at most 15%, and never below a hard floor.
+- Bands: **Safe** below 35, **Suspicious** from 35, **Very likely a scam** from 70.
 
 ## Security
 
 | Threat | Mitigation |
 |---|---|
-| Prompt injection inside scam content | Content sits inside `<untrusted_content>` tags (and the tags themselves are stripped from the content); the system prompt states that rules override content; injection phrases are flagged as a scam signal with a hard floor of 70. |
-| AI hallucinated evidence | Every quote is located in the original text; unverifiable quotes are dropped. If code evidence overrules the AI, the AI's wording is not shown. |
-| SSRF through link unshortening | HEAD only; only ports 80 and 443; private, loopback, link-local and metadata IP ranges blocked (`net.BlockList`); the check runs **inside the socket's DNS lookup**, which defeats DNS rebinding; every redirect is re-checked; at most 5 hops with a 3-second timeout. |
-| Abuse / quota draining | Strict Zod schemas (`.strict()`), ~4.4 MB body cap, magic-byte image validation, per-IP rate limits per minute and per day, no CORS. The Android app adds a pre-filter, de-duplication and a local per-minute budget. |
-| Data exposure | Masking on the device and again on the server; no database; logs contain only kind, size, verdict and timing; generic error messages that never echo input. |
-| XSS | Highlights are rendered from character offsets as React text nodes, never as HTML; strict CSP (`frame-ancestors 'none'`, `object-src 'none'`, `connect-src 'self'`); full set of security headers. |
-| Secrets | `GEMINI_API_KEY` exists only on the server (`server-only` module, env config validated by Zod). The APK contains no secrets. |
-| Android malware patterns | No Accessibility, SMS or contacts permissions; cleartext traffic disabled; private SharedPreferences excluded from backups; `PendingIntent.FLAG_IMMUTABLE`. |
+| Prompt injection inside scam content | Content is fenced in `<untrusted_content>` tags; tag variants (spaces, case, attributes) are stripped; app names outside the fence are sanitised; injection phrases are a scam signal with a hard floor of 70. |
+| AI hallucinated evidence | Every quote is located in the original text, and unverifiable quotes are dropped. If code evidence overrules the AI, the AI's wording is not shown. |
+| SSRF through link checks | HEAD only; ports 80 and 443 only; private, loopback, link-local, metadata and IPv6 transition ranges blocked; the check runs inside the socket's DNS lookup, which defeats DNS rebinding; every redirect is re-checked; hard per-hop and whole-chain time limits. |
+| Abuse and quota draining | Strict Zod schemas, a streaming body-size cap, magic-byte image validation, per-IP limits per minute and per day (IPv6 keyed by /64), and an overall AI deadline. On Android: pre-filter, de-duplication and a local budget. |
+| XSS | Per-request **nonce-based Content-Security-Policy** with `strict-dynamic`, so injected scripts cannot run. Highlights render as React text nodes, never HTML. Full security headers including HSTS and `frame-ancestors 'none'`. |
+| Data exposure | Masking on the device and on the server; no database; logs hold only kind, size, verdict and timing; error messages never echo input. |
+| Secrets | `GEMINI_API_KEY` exists only on the server (a `server-only` module with Zod-validated config). The APK contains no secrets. |
+| Android attack surface | Browser-grade URL parsing in Link Guard; only `content://` images from other apps accepted; cleartext traffic disabled; backups excluded; immutable `PendingIntent`s; no Accessibility, SMS or contacts permissions. |
+| Supply chain | GitHub Actions pinned to commit SHAs; release publishing in a separate job with the only write permission; `npm audit` in CI (0 known vulnerabilities); APKs signed with a fixed release key. |
 
-Details: [SECURITY.md](SECURITY.md) · [Privacy page](web/src/app/privacy/page.tsx)
+Details: [SECURITY.md](SECURITY.md) · [Privacy page](https://secondlook-six.vercel.app/privacy)
 
-## Tests
+## Quality and testing
 
-| Suite | What it covers | Command |
+| Suite | Count | What it covers |
 |---|---|---|
-| Web unit tests (Vitest), about 120 tests | Masking, rule engine (true and false positives), URL and lookalike analysis, SSRF guard, UPI parsing, score fusion, engine (injection, invented quotes, AI failure, screenshots), API handler (415/400/413/429, no input echo), highlight segmentation, recovery checklist | `cd web && npm test` |
-| Web end-to-end tests (Playwright + axe), desktop and mobile | Scam, safe-message and lookalike-link flows; empty-input error; recovery wizard; security headers; no serious WCAG A/AA issues on any page | `cd web && npm run build && npm run e2e` |
-| Android unit tests (JUnit + MockWebServer) | Masker, pre-filter, unknown-sender detection, trusted domains, TTL cache, rate budget, API client (parsing, 429, errors, garbage responses, HTTPS-only) | `cd android && ./gradlew testDebugUnitTest` |
+| Web unit tests (Vitest) | 131 | Masking, rules (true and false positives), URL and lookalike analysis, SSRF guard, UPI parsing, score fusion, prompt-injection handling, invented quotes, AI failure, API handler (415/400/413/429, no input echo), rate-limit keys |
+| Web end-to-end (Playwright + axe) | 20 | Scam, safe and lookalike-link flows on desktop and mobile; recovery wizard; CSP nonce and security headers; no serious WCAG A/AA issues on any page |
+| Android unit tests (JUnit + MockWebServer) | 30 | Masker, pre-filter, unknown senders, trusted domains, Link Guard bypass cases, API client (parsing, 429, errors, HTTPS only) |
 
-CI (`.github/workflows/ci.yml`) runs lint, typecheck, unit and end-to-end tests, the web build, Android lint and the Android build on every push.
+**Accuracy benchmark.** `web/src/lib/analysis/benchmark.test.ts` runs 30 labelled messages in the style of real Indian SMS and WhatsApp texts (16 scams, 14 genuine) through the engine with the AI and network switched off, the worst case. Result: **16/16 scams flagged and 0/14 genuine messages flagged.** It is a small hand-written set, not a field study, and it runs on every push so regressions fail the build.
 
-## Run it locally
+**CI** (`.github/workflows/ci.yml`) runs on every push: dependency audit, lint, typecheck, unit tests, production build, end-to-end tests, Android lint, Android unit tests and the Android build.
 
-Prerequisites: Node 22+, and for the Android app, Android Studio (or the command-line SDK) with JDK 17.
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Web framework | Next.js 16 (App Router), React 19, TypeScript (strict) |
+| Styling | Tailwind CSS v4, custom kolam-pattern design system |
+| Validation | Zod 4 |
+| AI | Google Gemini API (`@google/genai`) with a fallback model chain |
+| Link analysis | `tldts`, Node `net.BlockList`, public RDAP |
+| QR decoding | `jsQR` (in the browser) |
+| Android | Kotlin, Jetpack Compose, OkHttp, kotlinx.serialization |
+| Testing | Vitest, Playwright, axe-core, JUnit, MockWebServer |
+| Hosting and CI | Vercel, GitHub Actions |
+
+## Getting started
+
+**Prerequisites:** Node 22+. For Android: JDK 17 and the Android SDK (command-line tools are enough; Android Studio is optional).
 
 ```bash
 # Web
@@ -120,67 +224,68 @@ cp .env.example .env.local      # add GEMINI_API_KEY from https://aistudio.googl
 npm install
 npm run dev                     # http://localhost:3000
 
+# Tests
+npm test                        # unit tests and accuracy benchmark
+npm run build && npm run e2e    # end-to-end and accessibility tests
+
 # Android (uses the deployed API; override with -PsecondlookApiUrl=https://…)
-cd android
-./gradlew assembleDebug         # app/build/outputs/apk/debug/app-debug.apk
+cd ../android
+./gradlew testDebugUnitTest assembleDebug   # app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Without a Gemini key, SecondLook still works using its rule and link checks, and it says so in the result.
+Without a Gemini key, SecondLook still works using its rule and link checks, and says so in the result.
 
-## Deploy (free)
+### Installing the Android app
 
-1. Push this repo to GitHub (public).
-2. On [vercel.com](https://vercel.com), import the repo and set **Root Directory = `web`**.
-3. Add the environment variables `GEMINI_API_KEY` (and optionally `SAFE_BROWSING_API_KEY`, and `NEXT_PUBLIC_REPO_URL` = your repo URL).
-4. Deploy.
-5. In GitHub → Settings → Variables, set `SECONDLOOK_API_URL` to your Vercel URL. Then run **Actions → Release Android APK** to publish the APK.
+1. Download the [APK](https://github.com/Jyotirmoy-006/SecondLook/releases/latest/download/secondlook-guard.apk) on your phone and install it.
+2. On Android 13 and later, open **Settings → Apps → SecondLook → ⋮ → Allow restricted settings**.
+3. Open SecondLook, turn on notification access, and pick the apps to watch.
+4. Tap **Send a test scam warning** to confirm it works.
+5. Optional: set SecondLook as the default browser to turn on Link Guard.
 
-## Accuracy check
+## Deployment
 
-`web/src/lib/analysis/benchmark.test.ts` runs 30 labelled messages written in the style of real Indian SMS and WhatsApp texts (16 scams, 14 genuine) through the engine with the AI and network turned off, the worst case. Result: **16/16 scams flagged, 0/14 genuine messages flagged**. It runs in CI on every push, so a rule change that breaks it fails the build. This is a small hand-written set, not a field study.
+1. Import the repo on [Vercel](https://vercel.com) with **Root Directory = `web`**.
+2. Set the environment variables: `GEMINI_API_KEY`, and optionally `SAFE_BROWSING_API_KEY` and `NEXT_PUBLIC_REPO_URL`.
+3. Deploy.
+4. Android releases: add the `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD` secrets, then push a tag like `v1.2.0`. GitHub Actions builds, signs and publishes the APK.
 
-## Business model
-
-- **Free for individuals.** The web checker and Android Guard.
-- **Family plan.** A family member is alerted when an elderly parent receives a high-risk scam (Firebase Cloud Messaging).
-- **B2B API.** Banks, fintechs and telecoms send suspicious messages and links to the same `/api/analyze` endpoint, for customer support and in-app warnings.
-- **Training.** A "Scam Dojo" where employees practise against simulated scammers, built on the same tactic labels.
-
-Scaling path:
-
-- Vercel → Cloud Run (the app is a stateless Next.js server).
-- In-memory rate limiter → Upstash or Redis (behind the same interface).
-- Safe Browsing → Google Web Risk for commercial use.
-- Play Integrity for the APK.
-
-## Roadmap
-
-- Community scam reports (Firestore), building a shared database of reported numbers and links.
-- Scam call warnings with `CallScreeningService`, once a reported-number database exists.
-- On-device Gemini Nano for offline checks on supported phones.
-- Full email bodies via the Gmail API (opt-in OAuth).
-- More languages (Tamil, Kannada, Bengali, Marathi).
+**Scaling path:** Vercel → Cloud Run (the server is stateless); in-memory rate limiter → Upstash or Redis behind the same interface; Google Safe Browsing → Web Risk for commercial use; Play Integrity for the APK.
 
 ## Known limitations
 
-- Notification previews can be shortened by Android or the app, so very long emails may be cut off. Pasting the text on the website gives the full check.
-- iOS does not allow any app to read notifications.
-- Sideloaded apps on Android 13+ need **Settings → Apps → SecondLook → ⋮ → Allow restricted settings** before notification access can be enabled. The app explains how.
+- Google Safe Browsing lookups are supported but switched off on the public demo, because they need a separate API key.
+- The rate limiter is kept in memory per server instance, so it is not a global limit.
+- Notification previews can be shortened by Android or the sending app; pasting the full text on the website gives the complete check.
+- iOS does not allow any app to read notifications, so automatic protection is Android only.
+- Sideloaded apps on Android 13+ need "Allow restricted settings" before notification access can be enabled.
 - RDAP domain age is unavailable for some TLDs; SecondLook shows "Unknown" instead of guessing.
-- Vercel's Hobby plan is for non-commercial use. A commercial launch needs a paid plan or Cloud Run.
+- The accuracy benchmark is small and hand-written; a field evaluation with real reported messages is the next step.
+
+## Roadmap
+
+- Community scam reports: a shared database of reported numbers and links.
+- Scam call warnings with `CallScreeningService`, built on that database.
+- On-device Gemini Nano for offline checks on supported phones.
+- A family plan that alerts a trusted relative about high-risk messages.
+- More languages: Tamil, Kannada, Bengali and Marathi.
 
 ## Project structure
 
 ```
-web/        Next.js app + API (TypeScript, Tailwind v4, Zod, Gemini SDK)
-  src/lib/analysis/   engine: rules, links, net (SSRF guard), ai, score, mask, upi
-  src/lib/server/     handler, config, rate limiter, image validation
-  src/components/     checker, result view, annotated text, recovery wizard
-  e2e/                Playwright + axe tests
-android/    SecondLook Guard (Kotlin, Compose, OkHttp, kotlinx.serialization)
-docs/       screenshots
+web/                    Next.js app and API
+  src/lib/analysis/     engine: rules, links, net (SSRF guard), ai, score, mask, upi, benchmark
+  src/lib/server/       request handler, config, rate limiter, image validation
+  src/components/       checker, result view, annotated text, recovery wizard
+  src/proxy.ts          per-request nonce CSP
+  e2e/                  Playwright and axe tests
+android/                SecondLook Guard (Kotlin, Compose, OkHttp)
+docs/screens/           screenshots
+.github/workflows/      CI and signed APK releases
 ```
 
-## Licence
+## License
 
-MIT. See [LICENSE](LICENSE). SecondLook gives guidance, not legal or financial advice.
+MIT. See [LICENSE](LICENSE).
+
+SecondLook gives guidance, not legal or financial advice. If you have lost money to a scam, call **1930** (National Cyber Crime Helpline) or report it at [cybercrime.gov.in](https://cybercrime.gov.in).
