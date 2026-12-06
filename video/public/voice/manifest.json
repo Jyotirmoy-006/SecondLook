@@ -1,0 +1,13 @@
+{
+  "engine": "windows",
+  "durations": {
+    "hook": 6.89,
+    "problem": 7.58,
+    "reveal": 6.51,
+    "web": 10.54,
+    "ai": 11.19,
+    "android": 8.46,
+    "recover": 9.53,
+    "end": 4.27
+  }
+}

@@ -31,9 +31,10 @@ android/captures/
 *.apk
 *.aab
 
-# video renders
+# video renders and generated audio (re-create with npm run voice / npm run music)
 video/out/
-video/public/footage/*.mp4
+video/public/*.wav
+video/public/voice/*.wav
 
 # os / editors
 .DS_Store
