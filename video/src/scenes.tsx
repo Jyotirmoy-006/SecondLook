@@ -354,19 +354,20 @@ function ChatList() {
 }
 
 /* 6 ─ Android: notification shield, then Link Guard. */
-export function Android() {
+export function Android({ mode = "notify" }: { mode?: "notify" | "guard" }) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const n = useEnter(12, 12);
   const warn = useEnter(50, 10);
   const shake = frame > 50 && frame < 62 ? Math.sin(frame * 2.6) * 9 : 0;
-  const switchAt = Math.round(fps * 5.4);
+  // "guard" starts on the Link Guard half; "notify" never reaches it.
+  const switchAt = mode === "guard" ? 0 : Math.round(fps * 999);
   const second = frame >= switchAt;
   const tap = useRamp(switchAt + 18, switchAt + 32);
   const sheet = useEnter(switchAt + 34, 14);
   const headline = second ? "Every link, checked first." : "Warned the moment it lands.";
   const sub = second ? "Safe links open in Chrome. Risky ones stop, with the reason." : "Only the apps you choose. Ordinary chats never leave your phone.";
-  const textIn = useEnter(second ? switchAt : 4);
+  const textIn = useEnter(4);
   return (
     <Backdrop dark={false}>
       <AbsoluteFill style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 140 }}>

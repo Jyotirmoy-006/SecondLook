@@ -20,7 +20,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const FPS = 30;
 const SR = 44100;
 
-// ── Timeline (mirrors sceneFrames() in src/KavachAd timing) ──────────────────────
+// ── Timeline (mirrors sceneFrames() in src/SecondLookAd.tsx) ──────────────────────
 const source = readFileSync(join(root, "src", "script.ts"), "utf8");
 const scenes = [...source.matchAll(/id: "([a-z]+)",\s*minSeconds: ([\d.]+)/g)].map((m) => ({ id: m[1], min: Number(m[2]) }));
 const manifestPath = join(root, "public", "voice", "manifest.json");
@@ -149,7 +149,7 @@ const tense = [[47, 54, 59, 62], [43, 50, 55, 59]]; // Bm, G
 const hopeful = [[50, 57, 62, 66], [47, 54, 59, 62], [43, 55, 59, 62], [45, 52, 57, 61]]; // D Bm G A
 
 const reveal = at.reveal.start;
-const grooveStart = at.web.start;
+const grooveStart = at.paste.start;
 const grooveEnd = at.recover.start;
 const endStart = at.end.start;
 

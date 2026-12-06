@@ -1,14 +1,20 @@
 {
-  "engine": "gemini",
-  "model": "gemini-3.8-flash-lite-tts",
-  "voice": "en-in-podcaster-1",
+  "engine": "kokoro",
+  "voice": "am_fenrir",
   "durations": {
-    "hook": 4.42,
-    "problem": 6.47,
-    "reveal": 2.99,
-    "web": 8.66,
-    "ai": 7.34,
-    "android": 8.09,
-    "recover": 6.24
+    "hook": 3.5,
+    "problem": 7.04,
+    "reveal": 3.71,
+    "paste": 6,
+    "verdict": 8.46,
+    "evidence": 6.68,
+    "engine": 9.77,
+    "ai": 8.19,
+    "privacy": 8.1,
+    "android": 8.34,
+    "guard": 7.9,
+    "recover": 8.75,
+    "trust": 7.73,
+    "end": 3.93
   }
 }
