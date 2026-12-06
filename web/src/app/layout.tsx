@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { connection } from "next/server";
 import { Fraunces, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -24,7 +25,9 @@ export const viewport: Viewport = {
   themeColor: "#0f1f1b",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // Render per request so Next.js can stamp the CSP nonce on its scripts (see src/proxy.ts).
+  await connection();
   return (
     <html lang="en" className={`${fraunces.variable} ${instrument.variable} ${jetbrains.variable} antialiased`}>
       <body className="flex min-h-screen flex-col">

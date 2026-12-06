@@ -1,6 +1,5 @@
 package app.secondlook.guard.ui
 
-import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -33,7 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import app.secondlook.guard.SecondLookApp
-import app.secondlook.guard.core.SafeDomains
+import app.secondlook.guard.core.LinkTarget
 import app.secondlook.guard.core.TtlCache
 import app.secondlook.guard.net.AnalysisResult
 import app.secondlook.guard.net.ApiResult
@@ -50,19 +49,20 @@ class LinkGuardActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        val uri = intent?.data
-        val url = uri?.toString()
-        if (uri == null || url == null || (uri.scheme != "http" && uri.scheme != "https")) {
+        // Parse like a browser does, then check and open the same normalized URL.
+        val target = LinkTarget.parse(intent?.dataString)
+        if (target == null) {
             finish()
             return
         }
-        if (SafeDomains.isTrusted(uri.host)) {
+        val url = target.url
+        if (target.canSkipCheck) {
             openAndFinish(url)
             return
         }
         cache.get(url)?.let { if (it.isSafe) { openAndFinish(url); return } }
 
-        setContent { SecondLookTheme { Screen(uri, url) } }
+        setContent { SecondLookTheme { Screen(target.host, url) } }
     }
 
     private fun openAndFinish(url: String) {
@@ -71,7 +71,7 @@ class LinkGuardActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun Screen(uri: Uri, url: String) {
+    private fun Screen(host: String, url: String) {
         val store = (application as SecondLookApp).store
         var result by remember { mutableStateOf(cache.get(url)) }
         var failed by remember { mutableStateOf<String?>(null) }
@@ -97,7 +97,7 @@ class LinkGuardActivity : ComponentActivity() {
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 Eyebrow("SecondLook Link Guard", K.Brass)
-                Text(uri.host ?: url, style = MaterialTheme.typography.titleMedium, fontFamily = FontFamily.Monospace)
+                Text(host, style = MaterialTheme.typography.titleMedium, fontFamily = FontFamily.Monospace)
                 val r = result
                 when {
                     r != null -> {

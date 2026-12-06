@@ -21,6 +21,25 @@ function error(status: number, code: string, message: string, extra: Record<stri
   return new Response(JSON.stringify({ error: { code, message } }), { status, headers: { ...NO_STORE, ...extra } });
 }
 
+/** Reads the body but stops as soon as it passes the limit, even without content-length. */
+async function readLimited(request: Request, limit: number): Promise<string | null> {
+  if (!request.body) return "";
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > limit) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+  return new TextDecoder().decode(Buffer.concat(chunks));
+}
+
 /**
  * POST /api/analyze. Validates and rate-limits, then runs the engine.
  * Message content is never logged; only sizes, kinds and timings.
@@ -42,13 +61,13 @@ export function createAnalyzeHandler(deps: HandlerDeps) {
       });
     }
 
-    let raw: string;
+    let raw: string | null;
     try {
-      raw = await request.text();
+      raw = await readLimited(request, MAX_BODY_BYTES);
     } catch {
       return error(400, "bad_request", "Could not read the request.");
     }
-    if (raw.length > MAX_BODY_BYTES) return error(413, "too_large", "That is too large to check. Try a smaller screenshot.");
+    if (raw === null) return error(413, "too_large", "That is too large to check. Try a smaller screenshot.");
 
     let json: unknown;
     try {

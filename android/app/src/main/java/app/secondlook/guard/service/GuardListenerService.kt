@@ -14,6 +14,7 @@ import app.secondlook.guard.core.TtlCache
 import app.secondlook.guard.data.HistoryItem
 import app.secondlook.guard.net.ApiResult
 import app.secondlook.guard.net.Source
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -28,7 +29,10 @@ import java.security.MessageDigest
  * on-device pre-filter considers ordinary are dropped immediately and never sent.
  */
 class GuardListenerService : NotificationListenerService() {
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    // A failed check must never take the listener down with it.
+    private val scope = CoroutineScope(
+        SupervisorJob() + Dispatchers.IO + CoroutineExceptionHandler { _, e -> Log.w(TAG, "check failed: ${e.javaClass.simpleName}") },
+    )
     private val inFlight = Semaphore(2)
     private val seen = TtlCache<String, Boolean>(maxEntries = 300, ttlMillis = 15 * 60_000L)
     private val budget = RateBudget(maxPerWindow = 10, windowMillis = 60_000L)
@@ -51,9 +55,11 @@ class GuardListenerService : NotificationListenerService() {
         val masked = Masker.mask(text).text
         val appName = appLabel(sbn.packageName)
         val unknownSender = SenderInfo.looksLikePhoneNumber(title)
+        // Saved contact names stay on the phone; only an unknown number is sent,
+        // because "a bank writing from a mobile number" is itself a scam signal.
         val source = Source(
             app = appName.take(80),
-            sender = title?.take(120),
+            sender = if (unknownSender) title?.trim()?.take(40) else null,
             senderKnown = if (unknownSender) false else null,
         )
 

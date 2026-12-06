@@ -88,7 +88,8 @@ export class AiUnavailableError extends Error {
 
 /** Escapes the delimiter so content cannot close its own data block. */
 export function fenceUntrusted(text: string): string {
-  return text.replace(/<\/?untrusted_content>/gi, "[tag removed]");
+  // Tolerates spaces, attributes and case changes, e.g. "< /Untrusted_Content x>".
+  return text.replace(/<\s*\/?\s*untrusted_content\b[^>]*>/gi, "[tag removed]");
 }
 
 export function buildPrompt(input: AiInput): string {

@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 /** A check the user can look back at. Stored only on this phone, newest first. */
 @Serializable
@@ -43,10 +44,10 @@ class Store(context: Context) {
         get() = prefs.getStringSet(KEY_WATCHED, null)?.toSet() ?: DEFAULT_WATCHED
         set(v) = prefs.edit { putStringSet(KEY_WATCHED, v) }
 
-    /** Backend URL. Must be HTTPS; falls back to the build-time default otherwise. */
+    /** Backend URL. Must be a valid HTTPS URL; falls back to the build-time default otherwise. */
     var apiBaseUrl: String
-        get() = prefs.getString(KEY_API, null)?.takeIf { it.startsWith("https://") } ?: BuildConfig.API_BASE_URL
-        set(v) = prefs.edit { putString(KEY_API, v.trim().trimEnd('/').takeIf { it.startsWith("https://") }) }
+        get() = prefs.getString(KEY_API, null)?.let(::validApiUrl) ?: BuildConfig.API_BASE_URL
+        set(v) = prefs.edit { putString(KEY_API, validApiUrl(v)) }
 
     fun api(): SecondLookApi = SecondLookApi(apiBaseUrl)
 
@@ -69,6 +70,12 @@ class Store(context: Context) {
     }
 
     companion object {
+        /** Returns the normalized URL, or null when it is not a well-formed https URL. */
+        fun validApiUrl(raw: String): String? {
+            val url = raw.trim().trimEnd('/').toHttpUrlOrNull() ?: return null
+            return if (url.isHttps) url.toString().trimEnd('/') else null
+        }
+
         private const val KEY_ON = "protection_on"
         private const val KEY_CONSENT = "consent"
         private const val KEY_LANG = "language"

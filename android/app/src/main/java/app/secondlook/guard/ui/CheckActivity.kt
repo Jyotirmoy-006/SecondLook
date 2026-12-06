@@ -5,6 +5,7 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
+import app.secondlook.guard.BuildConfig
 import android.os.Build
 import android.os.Bundle
 import android.util.Base64
@@ -145,7 +146,7 @@ class CheckActivity : ComponentActivity() {
                     @Suppress("DEPRECATION") intent.getParcelableExtra(Intent.EXTRA_STREAM)
                 }
                 when {
-                    intent.type?.startsWith("image/") == true && stream != null -> Input.Image(stream)
+                    intent.type?.startsWith("image/") == true && stream != null && isForeignContent(stream) -> Input.Image(stream)
                     else -> intent.getStringExtra(Intent.EXTRA_TEXT)?.takeIf { it.isNotBlank() }?.let { Input.Text(it) }
                 }
             }
@@ -159,6 +160,10 @@ class CheckActivity : ComponentActivity() {
         private const val MAX_BYTES = 3_000_000
 
         /** Decodes a shared image at reduced size and re-encodes it as JPEG (also strips EXIF/location). */
+        /** Shared images must come from another app's content provider, never file:// or our own files. */
+        fun isForeignContent(uri: Uri): Boolean =
+            uri.scheme == "content" && uri.authority?.startsWith(BuildConfig.APPLICATION_ID) != true
+
         fun encodeImage(context: Context, uri: Uri): String? = runCatching {
             val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
             context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }

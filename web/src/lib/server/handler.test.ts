@@ -87,3 +87,34 @@ describe("helpers", () => {
     expect(() => parseConfig({ GEMINI_API_KEY: "short" })).toThrow(/GEMINI_API_KEY/);
   });
 });
+
+describe("hardening", () => {
+  it("stops reading a body without content-length once it passes the limit", async () => {
+    const big = new Uint8Array(1_000_000).fill(97);
+    let sent = 0;
+    const body = new ReadableStream<Uint8Array>({
+      pull(c) {
+        if (sent >= 6) return c.close();
+        sent += 1;
+        c.enqueue(big);
+      },
+    });
+    const handler = createAnalyzeHandler({ net, limiter: createRateLimiter({ perMinute: 50, perDay: 1000 }) });
+    const req = new Request("http://test/api/analyze", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-real-ip": "1.2.3.4" },
+      body,
+      duplex: "half",
+    } as RequestInit);
+    const res = await handler(req);
+    expect(res.status).toBe(413);
+    expect(sent).toBeLessThan(6);
+  });
+  it("keys IPv6 clients by their /64", () => {
+    const a = clientKey(new Headers({ "x-real-ip": "2401:4900:1c2a:8f10::1" }));
+    const b = clientKey(new Headers({ "x-real-ip": "2401:4900:1c2a:8f10:dead:beef:1:2" }));
+    expect(a).toBe("2401:4900:1c2a:8f10::/64");
+    expect(b).toBe(a);
+    expect(clientKey(new Headers({ "x-forwarded-for": "5.6.7.8, 10.0.0.1" }))).toBe("5.6.7.8");
+  });
+});

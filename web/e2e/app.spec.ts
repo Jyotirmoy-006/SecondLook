@@ -46,6 +46,9 @@ test("security headers are sent", async ({ request }) => {
   const res = await request.get("/");
   const h = res.headers();
   expect(h["content-security-policy"]).toContain("frame-ancestors 'none'");
+  const scriptSrc = h["content-security-policy"].split(";").find((d) => d.trim().startsWith("script-src")) ?? "";
+  expect(scriptSrc).toMatch(/'nonce-[A-Za-z0-9+/=]+'/);
+  expect(scriptSrc).not.toContain("unsafe-inline");
   expect(h["x-content-type-options"]).toBe("nosniff");
   expect(h["x-powered-by"]).toBeUndefined();
 });

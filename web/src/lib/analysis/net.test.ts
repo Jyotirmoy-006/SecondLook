@@ -36,3 +36,9 @@ describe("domainAgeDays", () => {
     expect(await domainAgeDays("bad domain/../x")).toBeUndefined();
   });
 });
+
+describe("SSRF guard: transition and compatibility ranges", () => {
+  it.each(["2002:7f00:1::1", "::7f00:1", "192.88.99.1"])("blocks %s", (ip) => {
+    expect(isPublicAddress(ip)).toBe(false);
+  });
+});

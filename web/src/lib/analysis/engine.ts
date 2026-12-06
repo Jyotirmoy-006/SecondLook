@@ -23,6 +23,9 @@ const AI_NOTES: Record<AiUnavailableError["reason"], string> = {
   upstream: "AI is unavailable. Showing SecondLook's rule-based checks.",
 };
 
+/** Upper bound on all AI attempts together; the route allows 60 s in total. */
+const AI_DEADLINE_MS = 30_000;
+
 function escapeRegex(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
@@ -37,8 +40,15 @@ export function locateQuote(text: string, quote: string): Span | null {
   return loose ? { start: loose.index, end: loose.index + loose[0].length } : null;
 }
 
+/** App names reach the prompt outside the untrusted fence, so only plain names pass. */
+export function safeAppName(app: string | undefined): string | undefined {
+  if (!app) return undefined;
+  const clean = app.replace(/\s+/g, " ").replace(/[^\p{L}\p{N} ._-]/gu, "").replace(/ {2,}/g, " ").trim().slice(0, 40);
+  return clean.length > 0 ? clean : undefined;
+}
+
 function channelOf(req: AnalyzeRequest): string {
-  const app = req.source?.app;
+  const app = safeAppName(req.source?.app);
   const base = { text: "pasted message", url: "link", qr: "QR code", image: "screenshot" }[req.kind];
   return app ? `${base} from ${app}` : base;
 }
@@ -119,7 +129,7 @@ export async function analyzeContent(req: AnalyzeRequest, deps: EngineDeps): Pro
             ...signals.filter((s) => (s.floor ?? 0) >= 70).map((s) => `Rule check: ${s.title}`),
           ],
           channel: channelOf(req),
-        })
+        }, AbortSignal.timeout(AI_DEADLINE_MS))
         .then((out) => {
           ai = out;
         })
@@ -138,9 +148,11 @@ export async function analyzeContent(req: AnalyzeRequest, deps: EngineDeps): Pro
     const masked = maskSensitive(ai.extractedText.slice(0, 6000));
     text = req.note ? `${masked.text}\n\n${text}` : masked.text;
     maskedItems += masked.count;
+    // Offsets changed, so redo the rule highlights on the combined text.
     const extra = runRules(text);
-    signals.push(...extra.signals);
+    highlights.length = 0;
     highlights.push(...extra.highlights);
+    for (const s of extra.signals) if (!signals.some((x) => x.id === s.id)) signals.push(s);
     found = extractUrls(text);
     links = await runLinks(found, deps.net);
     if (!upi) {

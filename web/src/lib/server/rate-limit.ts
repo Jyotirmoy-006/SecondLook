@@ -41,10 +41,23 @@ export function createRateLimiter(opts: { perMinute: number; perDay: number; max
   };
 }
 
-/** Client IP as seen by the hosting proxy. Vercel sets x-real-ip / x-forwarded-for. */
+/**
+ * Client IP as seen by the hosting proxy. Vercel overwrites x-real-ip and
+ * x-forwarded-for, so they can be trusted there; behind another host, put a
+ * proxy in front that does the same. IPv6 clients are keyed by their /64,
+ * because one user usually controls a whole /64.
+ */
 export function clientKey(headers: Headers): string {
-  const real = headers.get("x-real-ip")?.trim();
-  if (real) return real;
-  const fwd = headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  return fwd || "unknown";
+  const ip = headers.get("x-real-ip")?.trim() || headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  if (!ip) return "unknown";
+  return ip.includes(":") ? ipv6Prefix64(ip) : ip;
+}
+
+function ipv6Prefix64(ip: string): string {
+  const bare = ip.replace(/^\[|\]$/g, "").split("%")[0].toLowerCase();
+  const [head, tail = ""] = bare.split("::");
+  const left = head ? head.split(":") : [];
+  const right = bare.includes("::") && tail ? tail.split(":") : [];
+  const groups = bare.includes("::") ? [...left, ...Array(Math.max(0, 8 - left.length - right.length)).fill("0"), ...right] : left;
+  return `${groups.slice(0, 4).map((g) => g || "0").join(":")}::/64`;
 }
