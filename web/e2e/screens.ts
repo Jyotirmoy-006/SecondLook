@@ -23,6 +23,8 @@ async function main() {
 
   await page.getByRole("button", { name: "Bank KYC alert" }).click();
   await page.getByRole("heading", { name: /scam/i }).first().waitFor({ timeout: 40_000 });
+  // Let staggered note animations finish everywhere, not only in the viewport.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.waitForTimeout(2500);
   await page.locator("#result").screenshot({ path: `${out}/result.png` });
 
