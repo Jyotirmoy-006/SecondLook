@@ -1,0 +1,43 @@
+# dependencies
+node_modules/
+
+# builds
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# tests
+test-results/
+playwright-report/
+coverage/
+e2e-out.txt
+
+# env & secrets (never commit keys)
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+local.properties
+
+# android
+android/.gradle/
+android/**/build/
+android/.idea/
+android/captures/
+*.apk
+*.aab
+
+# video renders
+video/out/
+video/public/footage/*.mp4
+
+# os / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
