@@ -19,6 +19,8 @@ Next.js 16 · TypeScript · Gemini API · Kotlin · Jetpack Compose · Vercel
 
 ---
 
+> **Try it in 60 seconds:** open [secondlook-six.vercel.app](https://secondlook-six.vercel.app), tap the **Bank KYC alert** or **AI-fooling email** example, and press **Check it**. Then open **I already paid** to see the recovery checklist and complaint draft.
+
 ## Contents
 
 1. [The problem](#the-problem)
@@ -202,7 +204,16 @@ Details: [SECURITY.md](SECURITY.md) · [Privacy page](https://secondlook-six.ver
 | Rules only (AI and network off, the worst case) | 16/16 | 0/14 | `npm test`, runs in CI on every push |
 | Live deployment with Gemini on | 16/16 (all "Very likely a scam") | 0/14 | `npx tsx scripts/eval-live.ts` |
 
-The live run first flagged a genuine SBI debit alert as a scam, because the AI distrusted its "Not you? Call 1800…" line. SecondLook now recognises the standard bank-alert format (masked account, toll-free 1800/1860 helpline, no link, no request) and stops the AI alone from calling it dangerous, while the same alert with a mobile number is still flagged. This is a small hand-written set, not a field study.
+The live run first flagged a genuine SBI debit alert as a scam, because the AI distrusted its "Not you? Call 1800…" line. SecondLook now recognises the standard bank-alert format (masked account, toll-free 1800/1860 helpline, no link, no request) and stops the AI alone from calling it dangerous, while the same alert with a mobile number is still flagged. Because the bank-alert fix and the task-job rule were added after seeing failures on these 30 messages, these are **development-set** scores, not an unbiased measure.
+
+**Held-out set (unbiased).** 50 further messages (25 scams, 25 genuine, including hard cases such as real bank alerts, delivery links and casual money requests between friends) were written independently, without access to the rules, in `web/src/lib/analysis/heldout-data.ts`. They were run **once** and the rules are not tuned on them:
+
+| Mode | Scams caught | Genuine marked "Very likely a scam" | Genuine marked "Suspicious" |
+|---|---|---|---|
+| Live, Gemini on | **25/25 (100%)** | 3/25 (12%) | 1/25 |
+| Rules only | 20/25 (80%) | 1/25 (4%) | 2/25 |
+
+Missed or mis-flagged cases, reported as found: with the AI on, a real UPI debit alert, a real credit-card transaction alert and an Amazon delivery update were over-flagged, and a casual "send me 500 for pizza" was marked suspicious. Rules alone missed the "money sent by mistake, please return" trick, a sextortion threat, a crypto "mentor" pitch, a fake-iPhone sale and a polite task-job offer. In short, SecondLook leans towards caution: it caught every scam, at the cost of some false alarms on genuine bank and delivery messages, which is the next thing to improve. Reproduce with `npx tsx scripts/eval-heldout.ts` (set `NODE_OPTIONS=--conditions=react-server`).
 
 **CI** (`.github/workflows/ci.yml`) runs on every push: dependency audit, lint, typecheck, unit tests, production build, end-to-end tests, Android lint, Android unit tests and the Android build.
 
@@ -267,7 +278,8 @@ Without a Gemini key, SecondLook still works using its rule and link checks, and
 - iOS does not allow any app to read notifications, so automatic protection is Android only.
 - Sideloaded apps on Android 13+ need "Allow restricted settings" before notification access can be enabled.
 - RDAP domain age is unavailable for some TLDs; SecondLook shows "Unknown" instead of guessing.
-- The accuracy benchmark is small and hand-written; a field evaluation with real reported messages is the next step.
+- On the held-out set, about 1 in 8 genuine bank or delivery messages was over-flagged with the AI on. A field evaluation on real reported messages is the next step.
+- The public demo runs on the Gemini free tier. Under heavy simultaneous use, results can fall back to rules only; the result says so when that happens.
 
 ## Roadmap
 
