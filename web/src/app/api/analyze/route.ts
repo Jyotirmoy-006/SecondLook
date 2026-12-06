@@ -15,7 +15,7 @@ function getHandler() {
     ai: config.GEMINI_API_KEY
       ? createGeminiAnalyzer({
           apiKey: config.GEMINI_API_KEY,
-          models: [config.GEMINI_MODEL, config.GEMINI_FALLBACK_MODEL],
+          models: [config.GEMINI_MODEL, ...config.GEMINI_FALLBACK_MODEL.split(",")],
           timeoutMs: config.GEMINI_TIMEOUT_MS,
           thinking: config.GEMINI_THINKING,
         })

@@ -5,8 +5,9 @@ const ModelName = z.string().trim().regex(/^[\w.-]+$/);
 
 const EnvSchema = z.object({
   GEMINI_API_KEY: z.string().trim().min(20).optional(),
-  GEMINI_MODEL: ModelName.default("gemini-3.5-flash"),
-  GEMINI_FALLBACK_MODEL: ModelName.default("gemini-3.5-flash-lite"),
+  GEMINI_MODEL: ModelName.default("gemini-3.5-flash-lite"),
+  /** Comma-separated, tried in order when the primary model is busy or out of quota. */
+  GEMINI_FALLBACK_MODEL: z.string().trim().regex(/^[\w.-]+(,[\w.-]+)*$/).default("gemini-3.1-flash-lite,gemini-3-flash-preview"),
   GEMINI_TIMEOUT_MS: z.coerce.number().int().min(2000).max(60000).default(12000),
   GEMINI_THINKING: z.enum(["OFF", "MINIMAL", "LOW", "MEDIUM", "HIGH"]).default("LOW"),
   SAFE_BROWSING_API_KEY: z.string().trim().min(20).optional(),

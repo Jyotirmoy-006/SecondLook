@@ -4,7 +4,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-val apiUrl = (findProperty("secondlookApiUrl") as String? ?: "https://secondlook.vercel.app").trimEnd('/')
+val apiUrl = (findProperty("secondlookApiUrl") as String? ?: "https://secondlook-six.vercel.app").trimEnd('/')
 require(apiUrl.startsWith("https://")) { "secondlookApiUrl must use https" }
 
 android {

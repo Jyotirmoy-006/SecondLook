@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { C, F } from "./theme";
 
 export function Backdrop({ dark = true, pattern = true, children }: { dark?: boolean; pattern?: boolean; children?: ReactNode }) {
@@ -11,14 +11,14 @@ export function Backdrop({ dark = true, pattern = true, children }: { dark?: boo
           style={{
             backgroundImage: `url(${staticFile(dark ? "kolam.svg" : "kolam-ink.svg")})`,
             backgroundSize: "120px 120px",
-            opacity: dark ? 0.13 : 0.9,
-            transform: `translateY(${-frame * 0.4}px)`,
+            opacity: dark ? 0.1 : 0.7,
+            transform: `translateY(${-frame * 0.3}px)`,
             height: "130%",
           }}
         />
       )}
-      <AbsoluteFill style={{ backgroundImage: `url(${staticFile("grain.svg")})`, opacity: 0.6, mixBlendMode: dark ? "screen" : "multiply" }} />
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.35) 100%)" }} />
+      <AbsoluteFill style={{ backgroundImage: `url(${staticFile("grain.svg")})`, opacity: 0.55, mixBlendMode: dark ? "screen" : "multiply" }} />
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse at center, transparent 50%, ${dark ? "rgba(0,0,0,0.45)" : "rgba(60,40,10,0.18)"} 100%)` }} />
       {children}
     </AbsoluteFill>
   );
@@ -31,39 +31,15 @@ export function useEnter(delay = 0, damping = 14) {
   return spring({ frame: frame - delay, fps, config: { damping, mass: 0.8 } });
 }
 
+/** 0→1 linear ramp between two frames, clamped. */
+export function useRamp(from: number, to: number) {
+  const frame = useCurrentFrame();
+  return interpolate(frame, [from, to], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+}
+
 export function Rise({ delay = 0, children, style }: { delay?: number; children: ReactNode; style?: CSSProperties }) {
   const p = useEnter(delay);
   return <div style={{ opacity: p, transform: `translateY(${(1 - p) * 40}px)`, ...style }}>{children}</div>;
-}
-
-export function Eyebrow({ children, color = C.brass2 }: { children: ReactNode; color?: string }) {
-  return <div style={{ fontFamily: F.mono, fontSize: 22, letterSpacing: 6, textTransform: "uppercase", color }}>{children}</div>;
-}
-
-/** Burned-in caption of the voiceover line. */
-export function Caption({ text, dark = true }: { text: string; dark?: boolean }) {
-  const frame = useCurrentFrame();
-  const o = interpolate(frame, [4, 14], [0, 1], { extrapolateRight: "clamp" });
-  return (
-    <div style={{ position: "absolute", left: 0, right: 0, bottom: 46, display: "flex", justifyContent: "center", opacity: o }}>
-      <div
-        style={{
-          maxWidth: 1400,
-          padding: "12px 26px",
-          borderRadius: 6,
-          background: dark ? "rgba(15,31,27,0.82)" : "rgba(255,253,248,0.9)",
-          color: dark ? C.paper : C.ink,
-          fontFamily: F.sans,
-          fontSize: 30,
-          lineHeight: 1.35,
-          textAlign: "center",
-          border: `1px solid ${dark ? "rgba(244,238,227,0.15)" : "rgba(15,31,27,0.15)"}`,
-        }}
-      >
-        {text}
-      </div>
-    </div>
-  );
 }
 
 export function Shield({ size = 120 }: { size?: number }) {
@@ -76,25 +52,80 @@ export function Shield({ size = 120 }: { size?: number }) {
   );
 }
 
-/** A phone frame; children render on the screen. */
-export function Phone({ children, scale = 1, style }: { children: ReactNode; scale?: number; style?: CSSProperties }) {
+export const APPS = {
+  Messages: { color: "#1a73e8", letter: "✉" },
+  WhatsApp: { color: "#25d366", letter: "✆" },
+  Gmail: { color: "#ea4335", letter: "M" },
+  Telegram: { color: "#2aabee", letter: "➤" },
+  Instagram: { color: "#d6336c", letter: "◎" },
+} as const;
+export type AppName = keyof typeof APPS;
+
+export function AppIcon({ app, size = 22 }: { app: AppName; size?: number }) {
+  const a = APPS[app];
+  return (
+    <span
+      style={{
+        width: size,
+        height: size,
+        borderRadius: size * 0.28,
+        background: a.color,
+        color: "#fff",
+        display: "inline-grid",
+        placeItems: "center",
+        fontSize: size * 0.6,
+        fontFamily: F.sans,
+        fontWeight: 600,
+        flexShrink: 0,
+      }}
+    >
+      {a.letter}
+    </span>
+  );
+}
+
+/** A phone frame. `wallpaper` paints a lock-screen style background. */
+export function Phone({ children, scale = 1, wallpaper = false, style }: { children: ReactNode; scale?: number; wallpaper?: boolean; style?: CSSProperties }) {
   return (
     <div
       style={{
-        width: 420 * scale,
-        height: 860 * scale,
-        borderRadius: 64 * scale,
-        background: C.ink,
-        padding: 16 * scale,
-        boxShadow: "20px 26px 0 rgba(0,0,0,0.25), 0 40px 120px rgba(0,0,0,0.35)",
+        width: 430 * scale,
+        height: 880 * scale,
+        borderRadius: 66 * scale,
+        background: "#0b1513",
+        padding: 14 * scale,
+        boxShadow: "0 50px 120px rgba(0,0,0,0.45), inset 0 0 0 2px rgba(255,255,255,0.06)",
+        flexShrink: 0,
         ...style,
       }}
     >
-      <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 50 * scale, overflow: "hidden", background: "#e9e2d4" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", padding: `${18 * scale}px ${30 * scale}px`, fontFamily: F.mono, fontSize: 16 * scale, color: "rgba(15,31,27,0.7)" }}>
+      <div
+        style={{
+          position: "relative",
+          width: "100%",
+          height: "100%",
+          borderRadius: 52 * scale,
+          overflow: "hidden",
+          background: wallpaper
+            ? "radial-gradient(120% 80% at 20% 10%, #3a5a4f 0%, #1c3530 45%, #0e1d1a 100%)"
+            : "#ece6da",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            padding: `${16 * scale}px ${30 * scale}px`,
+            fontFamily: F.sans,
+            fontWeight: 600,
+            fontSize: 15 * scale,
+            color: wallpaper ? "rgba(255,255,255,0.85)" : "rgba(15,31,27,0.75)",
+          }}
+        >
           <span>9:41</span>
-          <span style={{ width: 90 * scale, height: 24 * scale, borderRadius: 20, background: C.ink }} />
-          <span>5G</span>
+          <span style={{ width: 96 * scale, height: 26 * scale, borderRadius: 20, background: "#0b1513" }} />
+          <span>5G ▮▮▮</span>
         </div>
         {children}
       </div>
@@ -102,30 +133,70 @@ export function Phone({ children, scale = 1, style }: { children: ReactNode; sca
   );
 }
 
-export function Notification({ app, from, text, style }: { app: string; from: string; text: ReactNode; style?: CSSProperties }) {
+export function Notification({ app, from, text, style }: { app: AppName; from: string; text: ReactNode; style?: CSSProperties }) {
   return (
-    <div style={{ background: "rgba(255,255,255,0.97)", borderRadius: 26, padding: "18px 20px", boxShadow: "0 12px 30px rgba(0,0,0,0.18)", fontFamily: F.sans, ...style }}>
-      <div style={{ fontSize: 15, color: "rgba(15,31,27,0.6)", display: "flex", gap: 8, alignItems: "center" }}>
-        <span style={{ width: 20, height: 20, borderRadius: 10, background: "#25d366", display: "inline-block" }} />
-        {app} · {from} · now
+    <div
+      style={{
+        background: "rgba(250,248,244,0.96)",
+        borderRadius: 24,
+        padding: "16px 18px",
+        boxShadow: "0 14px 34px rgba(0,0,0,0.22)",
+        fontFamily: F.sans,
+        ...style,
+      }}
+    >
+      <div style={{ fontSize: 14, color: "rgba(15,31,27,0.6)", display: "flex", gap: 8, alignItems: "center" }}>
+        <AppIcon app={app} size={20} />
+        <span style={{ fontWeight: 600 }}>{app}</span> · now
       </div>
-      <div style={{ marginTop: 8, fontSize: 19, lineHeight: 1.35, color: C.ink }}>{text}</div>
+      <div style={{ marginTop: 6, fontSize: 17, fontWeight: 600, color: C.ink }}>{from}</div>
+      <div style={{ marginTop: 2, fontSize: 18, lineHeight: 1.35, color: C.ink }}>{text}</div>
     </div>
   );
 }
 
-export function ScreenshotFrame({ src, style, imgStyle }: { src: string; style?: CSSProperties; imgStyle?: CSSProperties }) {
+/** A marker-pen highlight that sweeps in from the left at `start` frames. */
+export function Marker({ start, children, color = "rgba(200,55,31,0.32)" }: { start: number; children: ReactNode; color?: string }) {
+  const p = useRamp(start, start + 9);
   return (
-    <div style={{ borderRadius: 14, overflow: "hidden", border: `3px solid ${C.ink}`, boxShadow: "16px 16px 0 #0f1f1b", background: C.card, ...style }}>
-      <div style={{ height: 44, background: C.paper2, display: "flex", alignItems: "center", gap: 10, padding: "0 18px", borderBottom: `2px solid ${C.ink}` }}>
-        {["#c8371f", "#e3ad45", "#1d7556"].map((c) => (
-          <span key={c} style={{ width: 14, height: 14, borderRadius: 7, background: c }} />
-        ))}
-        <span style={{ marginLeft: 18, fontFamily: F.mono, fontSize: 16, color: C.muted }}>secondlook · scam second opinion</span>
-      </div>
-      <div style={{ overflow: "hidden", height: "calc(100% - 44px)" }}>
-        <Img src={staticFile(src)} style={{ width: "100%", display: "block", ...imgStyle }} />
-      </div>
-    </div>
+    <span
+      style={{
+        backgroundImage: `linear-gradient(100deg, ${color}, ${color})`,
+        backgroundSize: `${p * 100}% 88%`,
+        backgroundPosition: "0 70%",
+        backgroundRepeat: "no-repeat",
+        borderRadius: 4,
+        padding: "0 2px",
+      }}
+    >
+      {children}
+    </span>
+  );
+}
+
+/** A small numbered red badge, like the margin notes on the website. */
+export function NoteBadge({ n, start, style }: { n: number; start: number; style?: CSSProperties }) {
+  const p = useEnter(start, 10);
+  return (
+    <span
+      style={{
+        position: "absolute",
+        width: 34,
+        height: 34,
+        borderRadius: 17,
+        background: C.danger,
+        color: "#fff",
+        fontFamily: F.mono,
+        fontWeight: 600,
+        fontSize: 18,
+        display: "grid",
+        placeItems: "center",
+        transform: `scale(${p})`,
+        boxShadow: "0 4px 12px rgba(0,0,0,0.3)",
+        ...style,
+      }}
+    >
+      {n}
+    </span>
   );
 }

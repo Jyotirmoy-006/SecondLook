@@ -1,13 +1,14 @@
 {
-  "engine": "windows",
+  "engine": "gemini",
+  "model": "gemini-3.8-flash-lite-tts",
+  "voice": "en-in-podcaster-1",
   "durations": {
-    "hook": 6.89,
-    "problem": 7.58,
-    "reveal": 6.51,
-    "web": 10.54,
-    "ai": 11.19,
-    "android": 8.46,
-    "recover": 9.53,
-    "end": 4.27
+    "hook": 4.42,
+    "problem": 6.47,
+    "reveal": 2.99,
+    "web": 8.66,
+    "ai": 7.34,
+    "android": 8.09,
+    "recover": 6.24
   }
 }

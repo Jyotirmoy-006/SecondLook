@@ -1,109 +1,66 @@
 /**
- * Generates one voiceover WAV per scene into public/voice/ and a manifest with
- * durations that the video uses for timing.
+ * Generates the narration with Gemini text-to-speech, one WAV per scene.
+ * Each take is transcribed by a second Gemini model and compared with the
+ * script word by word; takes that miss or add words are re-recorded.
+ * Writes public/voice/manifest.json with the duration of every scene.
  *
- *  - With GEMINI_API_KEY set: uses Gemini text-to-speech (TTS_MODEL, TTS_VOICE).
- *  - Otherwise (Windows): uses the built-in offline System.Speech voice.
+ *   GEMINI_API_KEY=... node scripts/voiceover.mjs
+ *   Optional: TTS_MODEL, TTS_VOICE, ONLY=hook,end
+ *
+ * The voice is an Indian English narrator from Gemini's voice library, picked
+ * with scripts/audition.mjs. The text is sent as a verbatim transcript (Gemini
+ * 3.8 TTS reads any instructions aloud, so there are none).
  */
-import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { audioFromResponse, critique, generate, tidyWav, wavDurationSeconds } from "./gemini.mjs";
+import { wordAccuracy } from "./words.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = join(root, "public", "voice");
 mkdirSync(outDir, { recursive: true });
 
-// Read the lines from src/script.ts without a TypeScript toolchain.
+const TTS_MODEL = process.env.TTS_MODEL ?? "gemini-3.8-flash-lite-tts";
+const VOICE = process.env.TTS_VOICE ?? "en-in-podcaster-1";
+const REVIEW_MODEL = process.env.REVIEW_MODEL ?? "gemini-3.5-flash-lite";
+const MAX_TAKES = 2;
+const MIN_ACCURACY = 0.92;
+
 const source = readFileSync(join(root, "src", "script.ts"), "utf8");
 const scenes = [...source.matchAll(/id: "([a-z]+)",\s*minSeconds: [\d.]+,\s*line:\s*"([^"]+)"/g)].map((m) => ({ id: m[1], line: m[2] }));
 if (scenes.length === 0) throw new Error("No scenes found in src/script.ts");
+const only = process.env.ONLY?.split(",");
 
-function wavDurationSeconds(buf) {
-  // Walk RIFF chunks to find "fmt " and "data".
-  let offset = 12;
-  let byteRate = 0;
-  let dataSize = 0;
-  while (offset + 8 <= buf.length) {
-    const id = buf.toString("ascii", offset, offset + 4);
-    const size = buf.readUInt32LE(offset + 4);
-    if (id === "fmt ") byteRate = buf.readUInt32LE(offset + 16);
-    if (id === "data") dataSize = size;
-    offset += 8 + size + (size % 2);
-  }
-  return byteRate ? dataSize / byteRate : 0;
+const manifestPath = join(outDir, "manifest.json");
+let manifest = { engine: "gemini", model: TTS_MODEL, voice: VOICE, durations: {} };
+try {
+  const prev = JSON.parse(readFileSync(manifestPath, "utf8"));
+  if (prev.voice === VOICE) manifest.durations = prev.durations ?? {};
+} catch {
+  // first run
 }
 
-function pcmToWav(pcm, sampleRate = 24000, channels = 1, bits = 16) {
-  const header = Buffer.alloc(44);
-  header.write("RIFF", 0);
-  header.writeUInt32LE(36 + pcm.length, 4);
-  header.write("WAVE", 8);
-  header.write("fmt ", 12);
-  header.writeUInt32LE(16, 16);
-  header.writeUInt16LE(1, 20);
-  header.writeUInt16LE(channels, 22);
-  header.writeUInt32LE(sampleRate, 24);
-  header.writeUInt32LE((sampleRate * channels * bits) / 8, 28);
-  header.writeUInt16LE((channels * bits) / 8, 32);
-  header.writeUInt16LE(bits, 34);
-  header.write("data", 36);
-  header.writeUInt32LE(pcm.length, 40);
-  return Buffer.concat([header, pcm]);
-}
+/** "A.I." reads well aloud but transcribes as "AI". */
+const spoken = (s) => s.replace(/A\.I\./g, "AI").replace(/SecondLook/g, "second look").replace(/\.\.\./g, " ");
 
-async function gemini(line, file) {
-  const model = process.env.TTS_MODEL ?? "gemini-3.8-flash-lite-tts";
-  const voice = process.env.TTS_VOICE ?? "Kore";
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-    method: "POST",
-    headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: `Say warmly and clearly, like a calm, trustworthy Indian narrator in a short public-safety advert: ${line}` }] }],
-      generationConfig: {
-        responseModalities: ["AUDIO"],
-        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } },
-      },
-    }),
-  });
-  if (!res.ok) throw new Error(`Gemini TTS ${res.status}: ${(await res.text()).slice(0, 200)}`);
-  const body = await res.json();
-  const data = body.candidates?.[0]?.content?.parts?.find((p) => p.inlineData)?.inlineData?.data;
-  if (!data) throw new Error("Gemini TTS returned no audio");
-  writeFileSync(file, pcmToWav(Buffer.from(data, "base64")));
-}
-
-function windows(line, file) {
-  const ps = `Add-Type -AssemblyName System.Speech
-$s = New-Object System.Speech.Synthesis.SpeechSynthesizer
-$v = $s.GetInstalledVoices() | Where-Object { $_.VoiceInfo.Culture.Name -eq 'en-IN' } | Select-Object -First 1
-if (-not $v) { $v = $s.GetInstalledVoices() | Where-Object { $_.VoiceInfo.Gender -eq 'Female' } | Select-Object -First 1 }
-if ($v) { $s.SelectVoice($v.VoiceInfo.Name) }
-$s.Rate = -1
-$s.SetOutputToWaveFile($env:SECONDLOOK_OUT)
-$s.Speak($env:SECONDLOOK_LINE)
-$s.Dispose()`;
-  execFileSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", ps], {
-    env: { ...process.env, SECONDLOOK_OUT: file, SECONDLOOK_LINE: line },
-    stdio: "inherit",
-  });
-}
-
-const manifest = {};
-let engine = process.env.GEMINI_API_KEY ? "gemini" : "windows";
 for (const scene of scenes) {
-  const file = join(outDir, `${scene.id}.wav`);
-  if (engine === "gemini") {
-    try {
-      await gemini(scene.line, file);
-    } catch (e) {
-      console.warn(`Gemini TTS failed (${e.message}); using the Windows voice instead.`);
-      engine = "windows";
-    }
+  if (only && !only.includes(scene.id)) continue;
+  let best = { accuracy: -1, wav: null };
+  for (let take = 1; take <= MAX_TAKES; take += 1) {
+    const body = await generate(TTS_MODEL, {
+      contents: [{ parts: [{ text: scene.line }] }],
+      generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE } } } },
+    });
+    const wav = tidyWav(audioFromResponse(body));
+    const heard = await critique(REVIEW_MODEL, "audio/wav", wav, "Transcribe this audio verbatim. Output only the words spoken.");
+    const accuracy = wordAccuracy(spoken(scene.line), heard);
+    console.log(`${scene.id.padEnd(8)} take ${take}: ${wavDurationSeconds(wav).toFixed(1)}s, word match ${accuracy.toFixed(2)}`);
+    if (accuracy > best.accuracy) best = { accuracy, wav };
+    if (accuracy >= MIN_ACCURACY) break;
   }
-  if (engine === "windows") windows(scene.line, file);
-  manifest[scene.id] = Math.round(wavDurationSeconds(readFileSync(file)) * 100) / 100;
-  console.log(`${scene.id.padEnd(8)} ${manifest[scene.id]}s`);
+  writeFileSync(join(outDir, `${scene.id}.wav`), best.wav);
+  manifest.durations[scene.id] = Math.round(wavDurationSeconds(best.wav) * 100) / 100;
+  writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
 }
-writeFileSync(join(outDir, "manifest.json"), JSON.stringify({ engine, durations: manifest }, null, 2));
-console.log(`Voiceover written with ${engine} voice.`);
+console.log("durations:", manifest.durations);
