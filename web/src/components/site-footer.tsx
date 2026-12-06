@@ -31,7 +31,7 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-brass-2">Kavach</h2>
+          <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-brass-2">SecondLook</h2>
           <ul className="mt-4 space-y-2 text-paper/85">
             <li><Link className="hover:underline" href="/guard">Android Guard app</Link></li>
             <li><Link className="hover:underline" href="/recover">Recovery steps</Link></li>
@@ -40,7 +40,7 @@ export function SiteFooter() {
         </div>
       </div>
       <p className="relative border-t border-paper/10 px-5 py-5 text-center text-xs text-paper/50">
-        Kavach gives guidance, not legal or financial advice. Always confirm with your bank through its official app or number.
+        SecondLook gives guidance, not legal or financial advice. Always confirm with your bank through its official app or number.
       </p>
     </footer>
   );

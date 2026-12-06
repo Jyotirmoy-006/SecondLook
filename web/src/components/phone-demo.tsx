@@ -1,11 +1,11 @@
 /**
- * Looping illustration of Kavach Guard on Android: a WhatsApp notification
- * arrives, then Kavach's warning appears over it. Pure CSS, no JavaScript.
+ * Looping illustration of SecondLook Guard on Android: a WhatsApp notification
+ * arrives, then SecondLook's warning appears over it. Pure CSS, no JavaScript.
  */
 export function PhoneDemo() {
   const loop = "7s cubic-bezier(0.2, 0.8, 0.2, 1) infinite";
   return (
-    <div className="relative mx-auto w-[280px]" data-decorative role="img" aria-label="Phone showing a WhatsApp scam message and Kavach's warning notification on top of it">
+    <div className="relative mx-auto w-[280px]" data-decorative role="img" aria-label="Phone showing a WhatsApp scam message and SecondLook's warning notification on top of it">
       <div className="absolute -inset-10 -z-10 rounded-full bg-[url('/patterns/medallion.svg')] bg-contain bg-center bg-no-repeat opacity-70 motion-safe:animate-[slow-spin_80s_linear_infinite]" aria-hidden="true" />
       <div className="rounded-[2.6rem] border-[10px] border-ink bg-ink shadow-[12px_14px_0_rgb(15_31_27/0.25)]">
         <div className="relative h-[540px] overflow-hidden rounded-[1.9rem] bg-[#e9e2d4]">
@@ -34,14 +34,14 @@ export function PhoneDemo() {
             </p>
           </div>
 
-          {/* Kavach warning */}
+          {/* SecondLook warning */}
           <div className="absolute inset-x-3 top-[150px] rounded-2xl border-2 border-danger bg-[#fffdf8] p-4 shadow-xl" style={{ animation: `guard-in ${loop}` }}>
             <div className="flex items-center gap-2">
               <svg viewBox="0 0 40 40" className="h-6 w-6" aria-hidden="true">
                 <path d="M20 2.5 L35 8 V19 C35 28.5 28.5 34.8 20 37.5 C11.5 34.8 5 28.5 5 19 V8 Z" fill="#0f1f1b" />
                 <circle cx="20" cy="19.5" r="4" fill="#e3ad45" />
               </svg>
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-danger">Kavach · scam 91/100</span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-danger">SecondLook · scam 91/100</span>
             </div>
             <p className="mt-2 font-display text-[17px] font-semibold leading-tight text-danger">Fake electricity disconnection</p>
             <ul className="mt-2 space-y-1 text-[11px] leading-snug text-ink/80">

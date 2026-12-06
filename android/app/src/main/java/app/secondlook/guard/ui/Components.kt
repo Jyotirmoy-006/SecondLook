@@ -1,4 +1,4 @@
-package app.kavach.guard.ui
+package app.secondlook.guard.ui
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
@@ -37,8 +37,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import app.kavach.guard.net.AnalysisResult
-import app.kavach.guard.ui.theme.K
+import app.secondlook.guard.net.AnalysisResult
+import app.secondlook.guard.ui.theme.K
 
 data class VerdictStyle(val color: Color, val soft: Color, val headline: String, val stamp: String)
 

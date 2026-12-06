@@ -1,21 +1,21 @@
-# Kavach: pause before you pay
+# SecondLook: pause before you pay
 
-**Kavach** (कवच, "shield") gives you a second opinion on a scam message, link, screenshot or QR code before you click, scan or pay. It marks every manipulative phrase, explains the trick behind it, tells you what to do next, and walks victims through the first hour after a fraud.
+**SecondLook** gives you a second opinion on a scam message, link, screenshot or QR code before you click, scan or pay. It marks every manipulative phrase, explains the trick behind it, tells you what to do next, and walks victims through the first hour after a fraud.
 
 It comes in two parts that share one backend:
 
 - **Web app.** Paste or upload anything suspicious and get an annotated verdict in English, Hindi or Telugu, with read-aloud.
-- **Kavach Guard for Android.** It warns you when a scam notification arrives in SMS, WhatsApp or Gmail, and checks every link you tap before it opens.
+- **SecondLook Guard for Android.** It warns you when a scam notification arrives in SMS, WhatsApp or Gmail, and checks every link you tap before it opens.
 
 > **Live demo:** `https://<your-deployment>.vercel.app` · **Android APK:** see [Releases](../../releases/latest) · **Video:** `<YouTube link>` (rendered from `video/`)
 
-![Kavach home](docs/screens/home.png)
+![SecondLook home](docs/screens/home.png)
 
 ---
 
 ## Why this is different
 
-| Common approach | Kavach |
+| Common approach | SecondLook |
 |---|---|
 | Ask an LLM "is this a scam?" | **Code checks set a minimum score the AI cannot lower.** Lookalike domains, UPI "receive money" PIN tricks and Safe Browsing hits are decided by deterministic code. |
 | Prompt injection is a weakness | **Prompt injection becomes evidence.** Text that tells an AI or filter "this is safe" is flagged as a scam signal. |
@@ -44,11 +44,11 @@ It comes in two parts that share one backend:
 - **Notification shield:** a `NotificationListenerService` that reads notifications only from the apps you pick.
   - An on-device pre-filter drops ordinary chats, so they never leave the phone.
   - Duplicates are ignored, and a local rate budget limits how many checks are sent.
-- **Link Guard:** set Kavach as the default browser.
+- **Link Guard:** set SecondLook as the default browser.
   - Trusted domains open instantly.
   - Other links are checked first; safe ones open in Chrome Custom Tabs, risky ones are stopped with the reason.
-  - If the check fails, the user decides. Kavach never blocks a link silently.
-- **"Check with Kavach"** appears in the text-selection menu of every app. You can also share text or a screenshot to Kavach.
+  - If the check fails, the user decides. SecondLook never blocks a link silently.
+- **"Check with SecondLook"** appears in the text-selection menu of every app. You can also share text or a screenshot to SecondLook.
 - Spots unknown senders: a phone number as the notification title means the sender isn't a saved contact. A bank-style message from a personal number raises the risk.
 - Requests only `INTERNET` and `POST_NOTIFICATIONS`, plus notification access, which the user grants in system settings.
 - Network traffic is HTTPS only. History is stored only on the phone and excluded from backups.
@@ -57,7 +57,7 @@ It comes in two parts that share one backend:
 
 ```mermaid
 flowchart LR
-  subgraph Phone[Android · Kavach Guard]
+  subgraph Phone[Android · SecondLook Guard]
     N[Notifications from chosen apps] --> P[On-device pre-filter + masking]
     LG[Link Guard: tapped links] --> SD[Trusted list + cache]
     ST[Share / Select text] --> P
@@ -120,12 +120,12 @@ cp .env.example .env.local      # add GEMINI_API_KEY from https://aistudio.googl
 npm install
 npm run dev                     # http://localhost:3000
 
-# Android (uses the deployed API; override with -PkavachApiUrl=https://…)
+# Android (uses the deployed API; override with -PsecondlookApiUrl=https://…)
 cd android
 ./gradlew assembleDebug         # app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Without a Gemini key, Kavach still works using its rule and link checks, and it says so in the result.
+Without a Gemini key, SecondLook still works using its rule and link checks, and it says so in the result.
 
 ## Deploy (free)
 
@@ -133,7 +133,7 @@ Without a Gemini key, Kavach still works using its rule and link checks, and it 
 2. On [vercel.com](https://vercel.com), import the repo and set **Root Directory = `web`**.
 3. Add the environment variables `GEMINI_API_KEY` (and optionally `SAFE_BROWSING_API_KEY`, and `NEXT_PUBLIC_REPO_URL` = your repo URL).
 4. Deploy.
-5. In GitHub → Settings → Variables, set `KAVACH_API_URL` to your Vercel URL. Then run **Actions → Release Android APK** to publish the APK.
+5. In GitHub → Settings → Variables, set `SECONDLOOK_API_URL` to your Vercel URL. Then run **Actions → Release Android APK** to publish the APK.
 
 ## Video
 
@@ -148,7 +148,7 @@ Without a Gemini key, Kavach still works using its rule and link checks, and it 
 ```bash
 cd video && npm install
 npm run voice && npm run music
-npm run render                  # out/kavach-ad.mp4
+npm run render                  # out/secondlook-ad.mp4
 ```
 
 ## Business model
@@ -177,8 +177,8 @@ Scaling path:
 
 - Notification previews can be shortened by Android or the app, so very long emails may be cut off. Pasting the text on the website gives the full check.
 - iOS does not allow any app to read notifications.
-- Sideloaded apps on Android 13+ need **Settings → Apps → Kavach → ⋮ → Allow restricted settings** before notification access can be enabled. The app explains how.
-- RDAP domain age is unavailable for some TLDs; Kavach shows "Unknown" instead of guessing.
+- Sideloaded apps on Android 13+ need **Settings → Apps → SecondLook → ⋮ → Allow restricted settings** before notification access can be enabled. The app explains how.
+- RDAP domain age is unavailable for some TLDs; SecondLook shows "Unknown" instead of guessing.
 - Vercel's Hobby plan is for non-commercial use. A commercial launch needs a paid plan or Cloud Run.
 
 ## Project structure
@@ -189,11 +189,11 @@ web/        Next.js app + API (TypeScript, Tailwind v4, Zod, Gemini SDK)
   src/lib/server/     handler, config, rate limiter, image validation
   src/components/     checker, result view, annotated text, recovery wizard
   e2e/                Playwright + axe tests
-android/    Kavach Guard (Kotlin, Compose, OkHttp, kotlinx.serialization)
+android/    SecondLook Guard (Kotlin, Compose, OkHttp, kotlinx.serialization)
 video/      Remotion ad (scenes, voiceover + music generators)
 docs/       screenshots, rendered video
 ```
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE). Kavach gives guidance, not legal or financial advice.
+MIT. See [LICENSE](LICENSE). SecondLook gives guidance, not legal or financial advice.

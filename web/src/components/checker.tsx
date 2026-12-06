@@ -173,7 +173,7 @@ export function Checker({ intro }: { intro: React.ReactNode }) {
           {mode === "url" && (
             <>
               <label htmlFor="url" className="font-mono text-xs uppercase tracking-[0.18em] text-muted">
-                Paste the link. Kavach never opens it in your browser
+                Paste the link. SecondLook never opens it in your browser
               </label>
               <input
                 id="url"
@@ -204,7 +204,7 @@ export function Checker({ intro }: { intro: React.ReactNode }) {
                 )}
                 <span className="font-semibold">{image ? "Choose a different image" : "Choose a screenshot or QR code"}</span>
                 <span className="text-sm text-muted">
-                  {image?.qr ? "QR code found. Kavach will decode where it really leads." : "JPEG, PNG or WebP. It is shrunk on your device first."}
+                  {image?.qr ? "QR code found. SecondLook will decode where it really leads." : "JPEG, PNG or WebP. It is shrunk on your device first."}
                 </span>
               </label>
               <input

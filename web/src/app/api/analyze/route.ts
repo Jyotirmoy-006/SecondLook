@@ -17,6 +17,7 @@ function getHandler() {
           apiKey: config.GEMINI_API_KEY,
           models: [config.GEMINI_MODEL, config.GEMINI_FALLBACK_MODEL],
           timeoutMs: config.GEMINI_TIMEOUT_MS,
+          thinking: config.GEMINI_THINKING,
         })
       : undefined,
     net: createLinkNetwork(config.SAFE_BROWSING_API_KEY),

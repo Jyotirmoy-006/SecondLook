@@ -1,11 +1,11 @@
-package app.kavach.guard
+package app.secondlook.guard
 
 import android.app.Application
 import android.app.NotificationChannel
 import android.app.NotificationManager
-import app.kavach.guard.data.Store
+import app.secondlook.guard.data.Store
 
-class KavachApp : Application() {
+class SecondLookApp : Application() {
     lateinit var store: Store
         private set
 

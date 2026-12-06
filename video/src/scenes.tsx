@@ -88,7 +88,7 @@ export function Problem() {
   );
 }
 
-/* 3 ─ Reveal: a kolam is drawn and becomes the Kavach shield. */
+/* 3 ─ Reveal: a kolam is drawn and becomes the SecondLook shield. */
 export function Reveal() {
   const frame = useCurrentFrame();
   const draw = interpolate(frame, [0, 55], [1, 0], { extrapolateRight: "clamp" });
@@ -111,7 +111,7 @@ export function Reveal() {
         <div style={{ transform: `scale(${0.4 + logo * 0.6})`, opacity: logo }}>
           <Shield size={230} />
         </div>
-        <div style={{ ...headline(150), marginTop: 20, opacity: word, transform: `translateY(${(1 - word) * 30}px)` }}>Kavach</div>
+        <div style={{ ...headline(150), marginTop: 20, opacity: word, transform: `translateY(${(1 - word) * 30}px)` }}>SecondLook</div>
         <div style={{ fontFamily: F.sans, fontSize: 40, color: C.brass2, marginTop: 10, opacity: tag }}>A second opinion before you click, scan or pay.</div>
       </AbsoluteFill>
     </Backdrop>
@@ -254,7 +254,7 @@ export function Android() {
                   boxShadow: `0 0 ${40 * warn}px rgba(200,55,31,0.45)`,
                 }}
               >
-                <div style={{ fontFamily: F.mono, fontSize: 15, letterSpacing: 3, color: C.danger }}>KAVACH · SCAM 91/100</div>
+                <div style={{ fontFamily: F.mono, fontSize: 15, letterSpacing: 3, color: C.danger }}>SECONDLOOK · SCAM 91/100</div>
                 <div style={{ fontFamily: F.display, fontSize: 30, color: C.danger, marginTop: 8, lineHeight: 1.1 }}>Fake electricity disconnection</div>
                 {["Website created 4 days ago", "Uses “TGSPDCL” but isn’t the board", "Number not in your contacts"].map((r) => (
                   <div key={r} style={{ fontFamily: F.sans, fontSize: 19, marginTop: 8, color: C.ink }}>
@@ -273,7 +273,7 @@ export function Android() {
               </div>
               <div style={{ position: "absolute", left: 180, top: 140, width: 60, height: 60, borderRadius: 30, background: "rgba(15,31,27,0.35)", transform: `scale(${1 + tap})`, opacity: 1 - tap }} />
               <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, transform: `translateY(${(1 - sheet) * 100}%)`, background: C.paper, borderTopLeftRadius: 30, borderTopRightRadius: 30, padding: 26, boxShadow: "0 -10px 40px rgba(0,0,0,0.2)" }}>
-                <div style={{ fontFamily: F.mono, fontSize: 15, letterSpacing: 3, color: C.brass }}>KAVACH LINK GUARD</div>
+                <div style={{ fontFamily: F.mono, fontSize: 15, letterSpacing: 3, color: C.brass }}>SECONDLOOK LINK GUARD</div>
                 <div style={{ fontFamily: F.display, fontSize: 34, color: C.danger, marginTop: 10, lineHeight: 1.1 }}>Stopped before it opened</div>
                 <div style={{ fontFamily: F.sans, fontSize: 21, marginTop: 10, color: C.ink }}>Lookalike of HDFC Bank. Real site: hdfcbank.com</div>
                 <div style={{ marginTop: 18, background: C.ink, color: C.brass2, borderRadius: 6, padding: "14px 0", textAlign: "center", fontFamily: F.sans, fontWeight: 600, fontSize: 21 }}>Go back (recommended)</div>
@@ -282,10 +282,10 @@ export function Android() {
           )}
         </Phone>
         <div style={{ width: 720 }}>
-          <Eyebrow color={C.brass}>Kavach Guard for Android</Eyebrow>
+          <Eyebrow color={C.brass}>SecondLook Guard for Android</Eyebrow>
           <div style={{ ...headline(88, C.ink), marginTop: 20 }}>{second ? "Every link, checked first." : "Warned the moment it lands."}</div>
           <div style={{ fontFamily: F.sans, fontSize: 34, color: C.muted, marginTop: 26, lineHeight: 1.4 }}>
-            {second ? "Set Kavach as your browser. Safe links open in Chrome. Risky ones stop." : "Only the apps you choose. Ordinary chats never leave your phone."}
+            {second ? "Set SecondLook as your browser. Safe links open in Chrome. Risky ones stop." : "Only the apps you choose. Ordinary chats never leave your phone."}
           </div>
         </div>
       </AbsoluteFill>
@@ -339,7 +339,7 @@ export function End({ url }: { url: string }) {
         <div style={{ transform: `scale(${0.6 + logo * 0.4})`, opacity: logo }}>
           <Shield size={170} />
         </div>
-        <div style={{ ...headline(120), marginTop: 16, opacity: logo }}>Kavach</div>
+        <div style={{ ...headline(120), marginTop: 16, opacity: logo }}>SecondLook</div>
         <div style={{ ...headline(64, C.brass2), fontStyle: "italic", marginTop: 16, opacity: line }}>Pause before you pay.</div>
         <div style={{ fontFamily: F.mono, fontSize: 28, color: "rgba(244,238,227,0.75)", marginTop: 46, letterSpacing: 3, opacity: meta }}>
           WEB · ANDROID · FREE · BUILT WITH GEMINI

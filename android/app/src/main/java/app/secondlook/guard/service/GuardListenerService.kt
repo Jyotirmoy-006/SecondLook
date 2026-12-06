@@ -1,4 +1,4 @@
-package app.kavach.guard.service
+package app.secondlook.guard.service
 
 import android.app.Notification
 import android.content.pm.PackageManager
@@ -6,14 +6,14 @@ import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import android.util.Log
 import androidx.core.app.NotificationCompat
-import app.kavach.guard.KavachApp
-import app.kavach.guard.core.Masker
-import app.kavach.guard.core.PreFilter
-import app.kavach.guard.core.SenderInfo
-import app.kavach.guard.core.TtlCache
-import app.kavach.guard.data.HistoryItem
-import app.kavach.guard.net.ApiResult
-import app.kavach.guard.net.Source
+import app.secondlook.guard.SecondLookApp
+import app.secondlook.guard.core.Masker
+import app.secondlook.guard.core.PreFilter
+import app.secondlook.guard.core.SenderInfo
+import app.secondlook.guard.core.TtlCache
+import app.secondlook.guard.data.HistoryItem
+import app.secondlook.guard.net.ApiResult
+import app.secondlook.guard.net.Source
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -33,7 +33,7 @@ class GuardListenerService : NotificationListenerService() {
     private val seen = TtlCache<String, Boolean>(maxEntries = 300, ttlMillis = 15 * 60_000L)
     private val budget = RateBudget(maxPerWindow = 10, windowMillis = 60_000L)
 
-    private val store get() = (application as KavachApp).store
+    private val store get() = (application as SecondLookApp).store
 
     override fun onNotificationPosted(sbn: StatusBarNotification) {
         val store = store
@@ -105,7 +105,7 @@ class GuardListenerService : NotificationListenerService() {
         MessageDigest.getInstance("SHA-256").digest(s.toByteArray()).joinToString("") { "%02x".format(it) }
 
     companion object {
-        private const val TAG = "KavachGuard"
+        private const val TAG = "SecondLookGuard"
     }
 }
 

@@ -1,4 +1,4 @@
-package app.kavach.guard.ui
+package app.secondlook.guard.ui
 
 import android.Manifest
 import android.app.role.RoleManager
@@ -60,14 +60,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import app.kavach.guard.KavachApp
-import app.kavach.guard.data.HistoryItem
-import app.kavach.guard.data.Store
-import app.kavach.guard.net.ApiResult
-import app.kavach.guard.service.Alerts
-import app.kavach.guard.service.GuardListenerService
-import app.kavach.guard.ui.theme.K
-import app.kavach.guard.ui.theme.KavachTheme
+import app.secondlook.guard.SecondLookApp
+import app.secondlook.guard.data.HistoryItem
+import app.secondlook.guard.data.Store
+import app.secondlook.guard.net.ApiResult
+import app.secondlook.guard.service.Alerts
+import app.secondlook.guard.service.GuardListenerService
+import app.secondlook.guard.ui.theme.K
+import app.secondlook.guard.ui.theme.SecondLookTheme
 import kotlinx.coroutines.launch
 import java.text.DateFormat
 import java.util.Date
@@ -79,9 +79,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        val store = (application as KavachApp).store
+        val store = (application as SecondLookApp).store
         setContent {
-            KavachTheme {
+            SecondLookTheme {
                 var consent by remember { mutableStateOf(store.consentGiven) }
                 var picking by remember { mutableStateOf(false) }
                 Column(Modifier.fillMaxSize().background(K.Paper).safeDrawingPadding()) {
@@ -128,20 +128,20 @@ class MainActivity : ComponentActivity() {
     @Composable
     private fun Consent(onAgree: () -> Unit) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
-            Eyebrow("Kavach Guard", K.Brass)
+            Eyebrow("SecondLook Guard", K.Brass)
             Text("A guard at the door of every message.", style = MaterialTheme.typography.displaySmall)
             Text(
-                "Kavach reads the preview of notifications from the apps you choose and warns you when one looks like a scam.",
+                "SecondLook reads the preview of notifications from the apps you choose and warns you when one looks like a scam.",
                 style = MaterialTheme.typography.bodyLarge,
             )
             Card {
                 Text("What happens to your messages", style = MaterialTheme.typography.titleMedium)
                 Bullet("Ordinary messages are filtered on this phone and never sent anywhere.")
-                Bullet("Risky-looking ones are sent to Kavach with OTPs, card and Aadhaar numbers hidden first.")
-                Bullet("Kavach's server stores nothing. Your alert history stays on this phone.")
+                Bullet("Risky-looking ones are sent to SecondLook with OTPs, card and Aadhaar numbers hidden first.")
+                Bullet("SecondLook's server stores nothing. Your alert history stays on this phone.")
             }
             Card {
-                Text("What Kavach never asks for", style = MaterialTheme.typography.titleMedium)
+                Text("What SecondLook never asks for", style = MaterialTheme.typography.titleMedium)
                 Bullet("Accessibility access (used by banking malware to control phones)")
                 Bullet("Your SMS inbox, contacts, location or files")
             }
@@ -175,7 +175,7 @@ class MainActivity : ComponentActivity() {
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Eyebrow("Kavach Guard", K.Brass2)
+                            Eyebrow("SecondLook Guard", K.Brass2)
                             Spacer(Modifier.height(6.dp))
                             Text(
                                 if (ready) "You're protected" else "Finish setup",
@@ -192,7 +192,7 @@ class MainActivity : ComponentActivity() {
                     }
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        if (ready) "Watching ${store.watchedPackages.size} apps. Ordinary messages never leave your phone." else "Two quick permissions and Kavach starts watching.",
+                        if (ready) "Watching ${store.watchedPackages.size} apps. Ordinary messages never leave your phone." else "Two quick permissions and SecondLook starts watching.",
                         color = K.Paper.copy(alpha = 0.75f),
                     )
                 }
@@ -203,7 +203,7 @@ class MainActivity : ComponentActivity() {
                     n = 1,
                     done = listener,
                     title = "Notification access",
-                    body = "Lets Kavach read previews from the apps you choose.",
+                    body = "Lets SecondLook read previews from the apps you choose.",
                     action = "Turn on",
                     onAction = { openListenerSettings() },
                 )
@@ -223,7 +223,7 @@ class MainActivity : ComponentActivity() {
                     n = 2,
                     done = canNotify,
                     title = "Allow warnings",
-                    body = "So Kavach can alert you when a scam arrives.",
+                    body = "So SecondLook can alert you when a scam arrives.",
                     action = "Allow",
                     onAction = { if (Build.VERSION.SDK_INT >= 33) notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS) },
                 )
@@ -233,7 +233,7 @@ class MainActivity : ComponentActivity() {
                     n = 3,
                     done = browser,
                     title = "Link Guard (optional)",
-                    body = "Make Kavach your browser app: every link you tap is checked, then opened in Chrome.",
+                    body = "Make SecondLook your browser app: every link you tap is checked, then opened in Chrome.",
                     action = "Set up",
                     onAction = {
                         if (Build.VERSION.SDK_INT >= 29) {
@@ -283,7 +283,7 @@ class MainActivity : ComponentActivity() {
                         }
                     }, Modifier.fillMaxWidth())
                     TextButton(onClick = {
-                        testStatus = "Sending a sample scam to Kavach…"
+                        testStatus = "Sending a sample scam to SecondLook…"
                         scope.launch {
                             val sample = "Dear consumer your electricity power will be disconnected tonight at 9.30pm. Update bill immediately at tgspdcl-bill.top/pay or call 9876501234"
                             when (val r = store.api().checkText(sample, null, store.language)) {
@@ -313,7 +313,7 @@ class MainActivity : ComponentActivity() {
             item {
                 TextButton(onClick = { showAdvanced = !showAdvanced }) { Text(if (showAdvanced) "Hide advanced" else "Advanced", color = K.Muted) }
                 if (showAdvanced) {
-                    OutlinedTextField(value = server, onValueChange = { server = it }, label = { Text("Kavach server (https)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(value = server, onValueChange = { server = it }, label = { Text("SecondLook server (https)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                     TextButton(onClick = { store.apiBaseUrl = server; server = store.apiBaseUrl }) { Text("Save", color = K.Brass) }
                 }
             }
@@ -355,7 +355,7 @@ class MainActivity : ComponentActivity() {
         var selected by remember { mutableStateOf(store.watchedPackages) }
         Column(Modifier.fillMaxSize().padding(20.dp)) {
             Text("Apps to watch", style = MaterialTheme.typography.headlineMedium)
-            Text("Kavach reads notification previews only from these apps.", color = K.Muted)
+            Text("SecondLook reads notification previews only from these apps.", color = K.Muted)
             Spacer(Modifier.height(12.dp))
             LazyColumn(Modifier.weight(1f)) {
                 items(apps, key = { it.first }) { (pkg, label) ->

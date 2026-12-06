@@ -1,4 +1,4 @@
-package app.kavach.guard.net
+package app.secondlook.guard.net
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

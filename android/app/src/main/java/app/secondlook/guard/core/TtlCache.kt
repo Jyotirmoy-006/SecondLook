@@ -1,4 +1,4 @@
-package app.kavach.guard.core
+package app.secondlook.guard.core
 
 /** Small LRU cache with expiry. Used to skip duplicate notifications and repeat link checks. */
 class TtlCache<K : Any, V : Any>(

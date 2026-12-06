@@ -1,11 +1,14 @@
 import "server-only";
 import { z } from "zod";
 
+const ModelName = z.string().trim().regex(/^[\w.-]+$/);
+
 const EnvSchema = z.object({
   GEMINI_API_KEY: z.string().trim().min(20).optional(),
-  GEMINI_MODEL: z.string().trim().regex(/^[\w.-]+$/).default("gemini-3.6-flash"),
-  GEMINI_FALLBACK_MODEL: z.string().trim().regex(/^[\w.-]+$/).default("gemini-3.5-flash-lite"),
-  GEMINI_TIMEOUT_MS: z.coerce.number().int().min(2000).max(60000).default(15000),
+  GEMINI_MODEL: ModelName.default("gemini-3.5-flash"),
+  GEMINI_FALLBACK_MODEL: ModelName.default("gemini-3.5-flash-lite"),
+  GEMINI_TIMEOUT_MS: z.coerce.number().int().min(2000).max(60000).default(12000),
+  GEMINI_THINKING: z.enum(["OFF", "MINIMAL", "LOW", "MEDIUM", "HIGH"]).default("LOW"),
   SAFE_BROWSING_API_KEY: z.string().trim().min(20).optional(),
   RATE_LIMIT_PER_MINUTE: z.coerce.number().int().min(1).max(1000).default(12),
   RATE_LIMIT_PER_DAY: z.coerce.number().int().min(1).max(100000).default(300),

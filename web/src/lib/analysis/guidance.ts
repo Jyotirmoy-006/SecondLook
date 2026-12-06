@@ -40,7 +40,7 @@ export function defaultActions(verdict: Verdict, signals: Signal[]): string[] {
   }
   actions.push("Block and report the sender. In India, report at cybercrime.gov.in or Sanchar Saathi (Chakshu).");
   if (verdict === "dangerous") {
-    actions.push("Already paid or shared a code? Call 1930 immediately and open Kavach's recovery steps.");
+    actions.push("Already paid or shared a code? Call 1930 immediately and open SecondLook's recovery steps.");
   }
   return actions;
 }
@@ -51,7 +51,7 @@ export function defaultSummary(verdict: Verdict, signals: Signal[]): string {
     .sort((a, b) => (b.floor ?? 0) - (a.floor ?? 0))
     .slice(0, 2)
     .map((s) => s.title.charAt(0).toLowerCase() + s.title.slice(1));
-  if (verdict === "safe") return "Kavach found no strong scam signs in this content.";
+  if (verdict === "safe") return "SecondLook found no strong scam signs in this content.";
   const reason = top.length ? ` Main reasons: ${top.join("; ")}.` : "";
   return verdict === "dangerous"
     ? `This looks like a scam.${reason}`
@@ -62,6 +62,7 @@ export function guessScamType(signals: Signal[]): string {
   const ids = new Set(signals.map((s) => s.id));
   if (ids.has("upi-bait") || ids.has("upi-pin-receive")) return "UPI receive-money trick";
   if (ids.has("digital-arrest")) return "Digital arrest / police threat";
+  if (ids.has("new-number")) return "Relative on a “new number”";
   if (ids.has("kyc-update")) return "Fake KYC update";
   if (ids.has("remote-access")) return "Remote-access takeover";
   if (ids.has("ai-manipulation")) return "Filter-evading scam";

@@ -1,10 +1,10 @@
-package app.kavach.guard.data
+package app.secondlook.guard.data
 
 import android.content.Context
 import androidx.core.content.edit
-import app.kavach.guard.BuildConfig
-import app.kavach.guard.net.AnalysisResult
-import app.kavach.guard.net.KavachApi
+import app.secondlook.guard.BuildConfig
+import app.secondlook.guard.net.AnalysisResult
+import app.secondlook.guard.net.SecondLookApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -23,7 +23,7 @@ data class HistoryItem(
 
 /** Settings and local history in private SharedPreferences (excluded from backups). */
 class Store(context: Context) {
-    private val prefs = context.getSharedPreferences("kavach", Context.MODE_PRIVATE)
+    private val prefs = context.getSharedPreferences("secondlook", Context.MODE_PRIVATE)
     private val _history = MutableStateFlow(loadHistory())
     val history: StateFlow<List<HistoryItem>> = _history.asStateFlow()
 
@@ -48,11 +48,11 @@ class Store(context: Context) {
         get() = prefs.getString(KEY_API, null)?.takeIf { it.startsWith("https://") } ?: BuildConfig.API_BASE_URL
         set(v) = prefs.edit { putString(KEY_API, v.trim().trimEnd('/').takeIf { it.startsWith("https://") }) }
 
-    fun api(): KavachApi = KavachApi(apiBaseUrl)
+    fun api(): SecondLookApi = SecondLookApi(apiBaseUrl)
 
     fun addHistory(item: HistoryItem) {
         val next = (listOf(item) + _history.value.filterNot { it.id == item.id }).take(MAX_HISTORY)
-        prefs.edit { putString(KEY_HISTORY, KavachApi.json.encodeToString(listSerializer, next)) }
+        prefs.edit { putString(KEY_HISTORY, SecondLookApi.json.encodeToString(listSerializer, next)) }
         _history.value = next
     }
 
@@ -65,7 +65,7 @@ class Store(context: Context) {
 
     private fun loadHistory(): List<HistoryItem> {
         val raw = prefs.getString(KEY_HISTORY, null) ?: return emptyList()
-        return runCatching { KavachApi.json.decodeFromString(listSerializer, raw) }.getOrDefault(emptyList())
+        return runCatching { SecondLookApi.json.decodeFromString(listSerializer, raw) }.getOrDefault(emptyList())
     }
 
     companion object {

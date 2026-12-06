@@ -12,7 +12,7 @@ export function SiteHeader() {
   return (
     <header className="border-b border-ink/15 bg-paper/95">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-4">
-        <Link href="/" aria-label="Kavach home">
+        <Link href="/" aria-label="SecondLook home">
           <Wordmark />
         </Link>
         <nav aria-label="Main" className="order-3 w-full sm:order-2 sm:w-auto">

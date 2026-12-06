@@ -1,4 +1,4 @@
-package app.kavach.guard.ui
+package app.secondlook.guard.ui
 
 import android.net.Uri
 import android.os.Bundle
@@ -32,18 +32,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
-import app.kavach.guard.KavachApp
-import app.kavach.guard.core.SafeDomains
-import app.kavach.guard.core.TtlCache
-import app.kavach.guard.net.AnalysisResult
-import app.kavach.guard.net.ApiResult
-import app.kavach.guard.ui.theme.K
-import app.kavach.guard.ui.theme.KavachTheme
+import app.secondlook.guard.SecondLookApp
+import app.secondlook.guard.core.SafeDomains
+import app.secondlook.guard.core.TtlCache
+import app.secondlook.guard.net.AnalysisResult
+import app.secondlook.guard.net.ApiResult
+import app.secondlook.guard.ui.theme.K
+import app.secondlook.guard.ui.theme.SecondLookTheme
 
 /**
  * Link Guard. Trusted domains open at once; everything else is checked first.
  * Safe links open in the user's real browser, risky ones are stopped with a
- * reason, and if the check fails the user decides. Kavach never silently blocks.
+ * reason, and if the check fails the user decides. SecondLook never silently blocks.
  */
 class LinkGuardActivity : ComponentActivity() {
 
@@ -62,7 +62,7 @@ class LinkGuardActivity : ComponentActivity() {
         }
         cache.get(url)?.let { if (it.isSafe) { openAndFinish(url); return } }
 
-        setContent { KavachTheme { Screen(uri, url) } }
+        setContent { SecondLookTheme { Screen(uri, url) } }
     }
 
     private fun openAndFinish(url: String) {
@@ -72,7 +72,7 @@ class LinkGuardActivity : ComponentActivity() {
 
     @Composable
     private fun Screen(uri: Uri, url: String) {
-        val store = (application as KavachApp).store
+        val store = (application as SecondLookApp).store
         var result by remember { mutableStateOf(cache.get(url)) }
         var failed by remember { mutableStateOf<String?>(null) }
 
@@ -96,7 +96,7 @@ class LinkGuardActivity : ComponentActivity() {
                     .padding(22.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
-                Eyebrow("Kavach Link Guard", K.Brass)
+                Eyebrow("SecondLook Link Guard", K.Brass)
                 Text(uri.host ?: url, style = MaterialTheme.typography.titleMedium, fontFamily = FontFamily.Monospace)
                 val r = result
                 when {

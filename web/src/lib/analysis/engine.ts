@@ -16,11 +16,11 @@ export interface EngineDeps {
 }
 
 const AI_NOTES: Record<AiUnavailableError["reason"], string> = {
-  no_key: "AI analysis is not configured. Showing Kavach's rule-based checks.",
-  rate_limited: "AI is busy right now. Showing Kavach's rule-based checks.",
-  timeout: "AI took too long. Showing Kavach's rule-based checks.",
-  bad_output: "AI answer could not be verified. Showing Kavach's rule-based checks.",
-  upstream: "AI is unavailable. Showing Kavach's rule-based checks.",
+  no_key: "AI analysis is not configured. Showing SecondLook's rule-based checks.",
+  rate_limited: "AI is busy right now. Showing SecondLook's rule-based checks.",
+  timeout: "AI took too long. Showing SecondLook's rule-based checks.",
+  bad_output: "AI answer could not be verified. Showing SecondLook's rule-based checks.",
+  upstream: "AI is unavailable. Showing SecondLook's rule-based checks.",
 };
 
 function escapeRegex(s: string): string {
@@ -194,7 +194,7 @@ export async function analyzeContent(req: AnalyzeRequest, deps: EngineDeps): Pro
   // the verdict, so fall back to the evidence-based text.
   const aiAgrees = ai !== undefined && verdictFor(ai.riskScore) === fused.verdict;
   if (ai && !aiAgrees && fused.score > ai.riskScore) {
-    aiNote = "Kavach's code checks found hard evidence the AI missed, so they set the verdict.";
+    aiNote = "SecondLook's code checks found hard evidence the AI missed, so they set the verdict.";
   }
   const useAiText = ai !== undefined && aiAgrees;
 

@@ -1,4 +1,4 @@
-package app.kavach.guard.net
+package app.secondlook.guard.net
 
 import kotlinx.coroutines.test.runTest
 import mockwebserver3.MockResponse
@@ -9,14 +9,14 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
-class KavachApiTest {
+class SecondLookApiTest {
     private lateinit var server: MockWebServer
-    private lateinit var api: KavachApi
+    private lateinit var api: SecondLookApi
 
     @Before fun setUp() {
         server = MockWebServer()
         server.start()
-        api = KavachApi(server.url("/").toString())
+        api = SecondLookApi(server.url("/").toString())
     }
 
     @After fun tearDown() = server.close()
@@ -59,6 +59,6 @@ class KavachApiTest {
 
     @Test(expected = IllegalArgumentException::class)
     fun refusesPlainHttpServers() {
-        KavachApi("http://example.com")
+        SecondLookApi("http://example.com")
     }
 }

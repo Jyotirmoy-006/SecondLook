@@ -75,7 +75,7 @@ function headOnce(url: URL): Promise<{ status: number; location?: string }> {
         method: "HEAD",
         lookup: safeLookup,
         timeout: HOP_TIMEOUT_MS,
-        headers: { "user-agent": "KavachLinkCheck/1.0 (+scam-safety; HEAD only)" },
+        headers: { "user-agent": "SecondLookLinkCheck/1.0 (+scam-safety; HEAD only)" },
       },
       (res) => {
         res.resume();
@@ -155,7 +155,7 @@ export async function safeBrowsingMatches(urls: string[], apiKey: string | undef
         headers: { "content-type": "application/json" },
         signal: AbortSignal.timeout(2500),
         body: JSON.stringify({
-          client: { clientId: "kavach", clientVersion: "1.0.0" },
+          client: { clientId: "secondlook", clientVersion: "1.0.0" },
           threatInfo: {
             threatTypes: ["MALWARE", "SOCIAL_ENGINEERING", "UNWANTED_SOFTWARE", "POTENTIALLY_HARMFUL_APPLICATION"],
             platformTypes: ["ANY_PLATFORM"],

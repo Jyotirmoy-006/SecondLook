@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Kavach</string>
-    <string name="check_with_kavach">Check with Kavach</string>
-    <string name="link_guard">Kavach Link Guard</string>
+    <string name="app_name">SecondLook</string>
+    <string name="check_with_secondlook">Check with SecondLook</string>
+    <string name="link_guard">SecondLook Link Guard</string>
     <string name="channel_alerts">Scam warnings</string>
     <string name="channel_alerts_desc">Warnings about scam messages and links</string>
 </resources>

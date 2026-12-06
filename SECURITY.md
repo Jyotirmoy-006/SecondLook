@@ -23,7 +23,7 @@ Please open a private security advisory on GitHub (Security → Advisories → R
 | Output safety | React text nodes only (no `dangerouslySetInnerHTML`); strict CSP; HSTS; `nosniff`; `X-Frame-Options: DENY`; `Permissions-Policy`; `poweredByHeader: false` | `web/next.config.ts` |
 | Secrets | Server-only config module; keys never sent to the client or stored in the APK; `.env*` ignored by git | `web/src/lib/server/config.ts`, `.gitignore` |
 | Privacy | OTP/card/Aadhaar/PAN masking on the device and on the server; no database; logs contain metadata only | `web/src/lib/analysis/mask.ts`, `android/.../core/Masker.kt` |
-| Android | Minimal permissions (no Accessibility, SMS or contacts); cleartext traffic disabled; system CAs only; `allowBackup=false` and data-extraction exclusions; immutable PendingIntents; HTTPS-only API client; trusted-domain matching resistant to suffix and punycode tricks | `android/app/src/main/AndroidManifest.xml`, `res/xml/*`, `net/KavachApi.kt`, `core/SafeDomains.kt` |
+| Android | Minimal permissions (no Accessibility, SMS or contacts); cleartext traffic disabled; system CAs only; `allowBackup=false` and data-extraction exclusions; immutable PendingIntents; HTTPS-only API client; trusted-domain matching resistant to suffix and punycode tricks | `android/app/src/main/AndroidManifest.xml`, `res/xml/*`, `net/SecondLookApi.kt`, `core/SafeDomains.kt` |
 
 ## Known residual risks
 

@@ -177,7 +177,7 @@ export function analyzeUrlStatic(url: URL): StaticLinkAnalysis {
     add({
       severity: "medium",
       title: "Shortened link hides the destination",
-      detail: "Short links are used to hide where you will land. Kavach follows it to show the real site.",
+      detail: "Short links are used to hide where you will land. SecondLook follows it to show the real site.",
     });
   }
 

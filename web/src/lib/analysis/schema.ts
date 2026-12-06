@@ -13,7 +13,7 @@ export const LANGUAGES = ["en", "hi", "te"] as const;
 export const LanguageSchema = z.enum(LANGUAGES);
 export type Language = z.infer<typeof LanguageSchema>;
 
-/** The manipulation tactics Kavach explains to the user. */
+/** The manipulation tactics SecondLook explains to the user. */
 export const TACTICS = [
   "urgency",
   "fear",

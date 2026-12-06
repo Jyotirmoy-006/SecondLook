@@ -80,11 +80,11 @@ $v = $s.GetInstalledVoices() | Where-Object { $_.VoiceInfo.Culture.Name -eq 'en-
 if (-not $v) { $v = $s.GetInstalledVoices() | Where-Object { $_.VoiceInfo.Gender -eq 'Female' } | Select-Object -First 1 }
 if ($v) { $s.SelectVoice($v.VoiceInfo.Name) }
 $s.Rate = -1
-$s.SetOutputToWaveFile($env:KAVACH_OUT)
-$s.Speak($env:KAVACH_LINE)
+$s.SetOutputToWaveFile($env:SECONDLOOK_OUT)
+$s.Speak($env:SECONDLOOK_LINE)
 $s.Dispose()`;
   execFileSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", ps], {
-    env: { ...process.env, KAVACH_OUT: file, KAVACH_LINE: line },
+    env: { ...process.env, SECONDLOOK_OUT: file, SECONDLOOK_LINE: line },
     stdio: "inherit",
   });
 }

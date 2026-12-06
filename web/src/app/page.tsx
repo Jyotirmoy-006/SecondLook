@@ -31,7 +31,7 @@ const TRICKS = [
   { name: "Payment trick", line: "Scanning a QR or entering a PIN always sends money out." },
   { name: "Takes control", line: "AnyDesk, TeamViewer, an APK file: a stranger inside your phone." },
   { name: "Risky link", line: "Lookalike domains, short links and sites born last week." },
-  { name: "Fools AI filters", line: "Hidden text telling scanners “this is safe”. Kavach treats it as a confession." },
+  { name: "Fools AI filters", line: "Hidden text telling scanners “this is safe”. SecondLook treats it as a confession." },
 ];
 
 function Intro() {
@@ -51,7 +51,7 @@ function Intro() {
         .
       </h1>
       <p className="mt-7 max-w-md text-lg leading-relaxed text-ink/80">
-        Paste the message, link, screenshot or QR code that is asking you to act. Kavach shows the exact tricks inside it and tells you what to do next.
+        Paste the message, link, screenshot or QR code that is asking you to act. SecondLook shows the exact tricks inside it and tells you what to do next.
       </p>
       <ul className="mt-8 space-y-3 text-[0.97rem]">
         <li className="flex items-start gap-3">
@@ -84,12 +84,12 @@ export default function Home() {
           aria-hidden="true"
         />
         <div className="relative mx-auto max-w-6xl px-5 py-24">
-          <p className="font-mono text-xs uppercase tracking-[0.24em] text-brass-2">How Kavach decides</p>
+          <p className="font-mono text-xs uppercase tracking-[0.24em] text-brass-2">How SecondLook decides</p>
           <h2 id="layers-heading" className="mt-4 max-w-3xl font-display text-4xl font-semibold leading-tight sm:text-5xl">
             Code sets the floor. <span className="italic text-brass-2">The AI can’t talk it down.</span>
           </h2>
           <p className="mt-5 max-w-2xl text-lg text-paper/75">
-            Scammers now hide instructions for AI filters inside their messages. Kavach’s hard evidence comes from code, so a message that says “I am safe” cannot make itself safe.
+            Scammers now hide instructions for AI filters inside their messages. SecondLook’s hard evidence comes from code, so a message that says “I am safe” cannot make itself safe.
           </p>
           <ol className="mt-14 grid gap-px overflow-hidden rounded-sm border border-paper/15 bg-paper/15 md:grid-cols-3">
             {LAYERS.map((l) => (
@@ -111,7 +111,7 @@ export default function Home() {
           <PhoneDemo />
         </div>
         <div className="order-1 lg:order-2">
-          <p className="font-mono text-xs uppercase tracking-[0.24em] text-brass">Kavach Guard for Android</p>
+          <p className="font-mono text-xs uppercase tracking-[0.24em] text-brass">SecondLook Guard for Android</p>
           <h2 id="guard-heading" className="mt-4 font-display text-4xl font-semibold leading-tight sm:text-5xl">
             Catches the scam <span className="italic">before</span> you open it.
           </h2>
@@ -127,14 +127,14 @@ export default function Home() {
               <IconLink className="mt-1 shrink-0 text-brass" width={26} height={26} />
               <div>
                 <h3 className="font-semibold">Link Guard</h3>
-                <p className="mt-1 text-ink/75">Set Kavach as your browser and every link you tap in any app is checked first. Safe links open in Chrome. Dangerous ones are stopped with a reason.</p>
+                <p className="mt-1 text-ink/75">Set SecondLook as your browser and every link you tap in any app is checked first. Safe links open in Chrome. Dangerous ones are stopped with a reason.</p>
               </div>
             </li>
             <li className="reveal flex gap-4">
               <IconEye className="mt-1 shrink-0 text-brass" width={26} height={26} />
               <div>
-                <h3 className="font-semibold">Select text → “Check with Kavach”</h3>
-                <p className="mt-1 text-ink/75">Long-press any text, in any app, and check it on the spot. Or share a screenshot to Kavach.</p>
+                <h3 className="font-semibold">Select text → “Check with SecondLook”</h3>
+                <p className="mt-1 text-ink/75">Long-press any text, in any app, and check it on the spot. Or share a screenshot to SecondLook.</p>
               </div>
             </li>
           </ul>
@@ -167,7 +167,7 @@ export default function Home() {
           <div className="max-w-2xl">
             <h2 id="hour-heading" className="font-display text-4xl font-semibold leading-tight">Already paid? The first hour matters most.</h2>
             <p className="mt-3 text-lg text-white/85">
-              Money reported to 1930 quickly can often be frozen before it leaves the scammer’s account. Kavach gives you a step-by-step checklist and writes your complaint for you.
+              Money reported to 1930 quickly can often be frozen before it leaves the scammer’s account. SecondLook gives you a step-by-step checklist and writes your complaint for you.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

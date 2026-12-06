@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Privacy & security",
-  description: "What Kavach sends, what it keeps, and how it is protected.",
+  description: "What SecondLook sends, what it keeps, and how it is protected.",
 };
 
 const ITEMS = [
@@ -12,7 +12,7 @@ const ITEMS = [
   },
   {
     h: "Nothing is stored",
-    p: "Kavach has no database. Content is checked in memory and the result is returned to you. Server logs record only the type of check, its size, the verdict and how long it took; never the message.",
+    p: "SecondLook has no database. Content is checked in memory and the result is returned to you. Server logs record only the type of check, its size, the verdict and how long it took; never the message.",
   },
   {
     h: "Who else sees the content",
@@ -20,7 +20,7 @@ const ITEMS = [
   },
   {
     h: "Links are never opened in your browser",
-    p: "Kavach follows short links on its server with HEAD requests only (no page content is downloaded), refuses private or internal network addresses, and stops after five redirects.",
+    p: "SecondLook follows short links on its server with HEAD requests only (no page content is downloaded), refuses private or internal network addresses, and stops after five redirects.",
   },
   {
     h: "The AI cannot be talked into a verdict",
@@ -28,7 +28,7 @@ const ITEMS = [
   },
   {
     h: "Android app permissions",
-    p: "Kavach Guard reads notification previews only from the apps you choose, filters ordinary messages on the device, and never asks for Accessibility, SMS or contacts permissions.",
+    p: "SecondLook Guard reads notification previews only from the apps you choose, filters ordinary messages on the device, and never asks for Accessibility, SMS or contacts permissions.",
   },
   {
     h: "Abuse protection",

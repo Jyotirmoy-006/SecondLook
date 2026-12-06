@@ -1,4 +1,4 @@
-package app.kavach.guard.ui
+package app.secondlook.guard.ui
 
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -9,7 +9,7 @@ import androidx.browser.customtabs.CustomTabsIntent
 import androidx.core.net.toUri
 
 /**
- * Opens a link in a real browser. Kavach may itself be the default browser, so
+ * Opens a link in a real browser. SecondLook may itself be the default browser, so
  * the target package is chosen explicitly to avoid sending the link back to us.
  */
 object Browser {

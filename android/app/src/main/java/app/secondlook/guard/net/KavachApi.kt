@@ -1,4 +1,4 @@
-package app.kavach.guard.net
+package app.secondlook.guard.net
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -17,13 +17,13 @@ sealed class ApiResult {
     data class Failed(val message: String, val retryable: Boolean) : ApiResult()
 }
 
-/** Client for the Kavach backend. Never throws; network problems become [ApiResult.Failed]. */
-class KavachApi(
+/** Client for the SecondLook backend. Never throws; network problems become [ApiResult.Failed]. */
+class SecondLookApi(
     baseUrl: String,
     private val client: OkHttpClient = defaultClient(),
 ) {
     private val endpoint = baseUrl.trimEnd('/').plus("/api/analyze").toHttpUrl().also {
-        require(it.isHttps || it.host == "localhost" || it.host == "127.0.0.1") { "Kavach API must use HTTPS" }
+        require(it.isHttps || it.host == "localhost" || it.host == "127.0.0.1") { "SecondLook API must use HTTPS" }
     }
 
     suspend fun checkText(text: String, source: Source?, language: String = "en"): ApiResult =
@@ -38,7 +38,7 @@ class KavachApi(
     private suspend fun <T> post(body: T, serializer: KSerializer<T>): ApiResult = withContext(Dispatchers.IO) {
         val request = Request.Builder()
             .url(endpoint)
-            .header("User-Agent", "KavachGuard/1.0 (Android)")
+            .header("User-Agent", "SecondLookGuard/1.0 (Android)")
             .post(json.encodeToString(serializer, body).toRequestBody(JSON))
             .build()
         try {
@@ -46,14 +46,14 @@ class KavachApi(
                 val text = res.body.string()
                 when {
                     res.isSuccessful -> ApiResult.Ok(json.decodeFromString(AnalysisResult.serializer(), text))
-                    res.code == 429 -> ApiResult.Failed("Kavach is busy. Try again in a minute.", retryable = true)
-                    else -> ApiResult.Failed(errorMessage(text) ?: "Kavach could not check this (error ${res.code}).", res.code >= 500)
+                    res.code == 429 -> ApiResult.Failed("SecondLook is busy. Try again in a minute.", retryable = true)
+                    else -> ApiResult.Failed(errorMessage(text) ?: "SecondLook could not check this (error ${res.code}).", res.code >= 500)
                 }
             }
         } catch (e: IOException) {
-            ApiResult.Failed("No internet connection, or Kavach took too long to answer.", retryable = true)
+            ApiResult.Failed("No internet connection, or SecondLook took too long to answer.", retryable = true)
         } catch (e: IllegalArgumentException) {
-            ApiResult.Failed("Kavach sent an answer this app could not read.", retryable = false)
+            ApiResult.Failed("SecondLook sent an answer this app could not read.", retryable = false)
         }
     }
 

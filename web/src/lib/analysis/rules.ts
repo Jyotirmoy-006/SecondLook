@@ -184,6 +184,29 @@ const RULES: Rule[] = [
     ],
   },
   {
+    id: "new-number",
+    tactic: "authority",
+    severity: "high",
+    title: "Pretends to be someone you know on a new number",
+    detail:
+      "“Hi Mum, this is my new number” is a common trick. Call your relative on their old number before sending anything.",
+    patterns: [
+      /\b(?:this is my new (?:number|whatsapp)|my new number|changed my number|new number,? (?:please )?save (?:it|this))\b/giu,
+      /\bmy (?:old )?phone (?:fell|broke|is broken|got (?:lost|stolen|damaged)|is not working|stopped working)\b/giu,
+    ],
+  },
+  {
+    id: "money-request",
+    tactic: "payment_trick",
+    severity: "medium",
+    title: "Asks you to send money",
+    detail: "A request for money by message should always be confirmed with a phone call to someone you already know.",
+    patterns: [
+      /\b(?:send|transfer|pay|deposit)\b[^.\n]{0,25}(?:₹|\brs\.?|\binr\b)?\s?\d[\d,]{2,}/giu,
+      /\b(?:send|transfer)\b[^.\n]{0,25}\b(?:to this (?:upi|number|account)|on (?:gpay|phonepe|paytm))\b/giu,
+    ],
+  },
+  {
     id: "authority",
     tactic: "authority",
     severity: "low",

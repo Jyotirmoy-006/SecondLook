@@ -17,7 +17,7 @@ const COMPONENTS: Record<SceneId, { C: FC; dark: boolean }> = {
   end: { C: () => <End url={SITE_URL} />, dark: true },
 };
 
-export const SITE_URL = process.env.REMOTION_SITE_URL ?? "kavach-shield.vercel.app";
+export const SITE_URL = process.env.REMOTION_SITE_URL ?? "secondlook.vercel.app";
 
 const durations = (manifest as { durations: Record<string, number> }).durations;
 
@@ -29,7 +29,7 @@ export function sceneFrames(id: SceneId, minSeconds: number): number {
 
 export const TOTAL_FRAMES = SCENES.reduce((sum, s) => sum + sceneFrames(s.id, s.minSeconds), 0);
 
-export const KavachAd: FC = () => (
+export const SecondLookAd: FC = () => (
   <AbsoluteFill>
     <Html5Audio
       src={staticFile("music.wav")}

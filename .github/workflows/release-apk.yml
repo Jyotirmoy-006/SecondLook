@@ -31,22 +31,22 @@ jobs:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
           if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/kavach.jks"
-            echo "KAVACH_KEYSTORE=$RUNNER_TEMP/kavach.jks" >> "$GITHUB_ENV"
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/secondlook.jks"
+            echo "SECONDLOOK_KEYSTORE=$RUNNER_TEMP/secondlook.jks" >> "$GITHUB_ENV"
           fi
 
       - name: Build release APK
         env:
-          KAVACH_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KAVACH_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KAVACH_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-          API_URL: ${{ vars.KAVACH_API_URL }}
+          SECONDLOOK_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          SECONDLOOK_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          SECONDLOOK_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          API_URL: ${{ vars.SECONDLOOK_API_URL }}
         run: |
           ARGS=""
-          if [ -n "$API_URL" ]; then ARGS="-PkavachApiUrl=$API_URL"; fi
+          if [ -n "$API_URL" ]; then ARGS="-PsecondlookApiUrl=$API_URL"; fi
           ./gradlew testDebugUnitTest assembleRelease --no-daemon $ARGS
-          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/kavach-guard.apk"
-          sha256sum "$RUNNER_TEMP/kavach-guard.apk" | tee "$RUNNER_TEMP/kavach-guard.apk.sha256"
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/secondlook-guard.apk"
+          sha256sum "$RUNNER_TEMP/secondlook-guard.apk" | tee "$RUNNER_TEMP/secondlook-guard.apk.sha256"
 
       - name: Publish release
         env:
@@ -54,5 +54,5 @@ jobs:
         run: |
           TAG="${GITHUB_REF_NAME}"
           if [ "${GITHUB_REF_TYPE}" != "tag" ]; then TAG="build-${GITHUB_RUN_NUMBER}"; fi
-          gh release create "$TAG" "$RUNNER_TEMP/kavach-guard.apk" "$RUNNER_TEMP/kavach-guard.apk.sha256" \
-            --title "Kavach Guard $TAG" --notes "Android APK built from ${GITHUB_SHA::7}. Verify with the .sha256 file." --latest
+          gh release create "$TAG" "$RUNNER_TEMP/secondlook-guard.apk" "$RUNNER_TEMP/secondlook-guard.apk.sha256" \
+            --title "SecondLook Guard $TAG" --notes "Android APK built from ${GITHUB_SHA::7}. Verify with the .sha256 file." --latest

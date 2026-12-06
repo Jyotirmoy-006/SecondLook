@@ -19,7 +19,7 @@ export async function analyzeLink(input: string, net: LinkNetwork): Promise<Link
           severity: "low",
           tactic: "suspicious_link",
           title: "Not a normal web link",
-          detail: "Kavach only opens http and https links. Other link types can launch apps or files.",
+          detail: "SecondLook only opens http and https links. Other link types can launch apps or files.",
         },
       ],
     };
@@ -41,7 +41,7 @@ export async function analyzeLink(input: string, net: LinkNetwork): Promise<Link
         tactic: "suspicious_link",
         floor: 70,
         title: "Link points into a private network",
-        detail: "This link tries to reach an internal or local address. Kavach did not open it.",
+        detail: "This link tries to reach an internal or local address. SecondLook did not open it.",
       });
     }
     const finalUrl = normalizeUrl(hop.finalUrl);

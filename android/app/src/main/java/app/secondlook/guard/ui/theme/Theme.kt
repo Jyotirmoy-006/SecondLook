@@ -1,4 +1,4 @@
-package app.kavach.guard.ui.theme
+package app.secondlook.guard.ui.theme
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
@@ -40,7 +40,7 @@ private val typography = Typography(
 )
 
 @Composable
-fun KavachTheme(content: @Composable () -> Unit) {
+fun SecondLookTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = lightColorScheme(
             primary = K.Ink,

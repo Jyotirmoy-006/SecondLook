@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "KavachGuard"
+rootProject.name = "SecondLookGuard"
 include(":app")

@@ -1,4 +1,4 @@
-package app.kavach.guard.core
+package app.secondlook.guard.core
 
 object SenderInfo {
     private val phoneTitle = Regex("""^\+?[\d\s()\-]{8,18}$""")

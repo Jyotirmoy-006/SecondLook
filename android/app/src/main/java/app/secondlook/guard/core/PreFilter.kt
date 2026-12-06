@@ -1,4 +1,4 @@
-package app.kavach.guard.core
+package app.secondlook.guard.core
 
 import java.util.Locale
 

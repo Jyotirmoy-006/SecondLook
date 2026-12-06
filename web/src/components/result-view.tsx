@@ -84,7 +84,7 @@ export function ResultView({ result, onReset }: { result: AnalysisResult; onRese
         <div className="kolam-ink-bg pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
         <div className="relative grid gap-8 md:grid-cols-[1fr_auto]">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-muted">Kavach verdict · {result.scamType}</p>
+            <p className="font-mono text-xs uppercase tracking-[0.22em] text-muted">SecondLook verdict · {result.scamType}</p>
             <h2 id="verdict-heading" className={`mt-3 flex items-center gap-3 font-display text-3xl font-semibold leading-tight sm:text-[2.6rem] ${ui.tone}`}>
               <ui.Icon width={34} height={34} />
               {ui.text}
@@ -184,7 +184,7 @@ export function ResultView({ result, onReset }: { result: AnalysisResult; onRese
       <section aria-labelledby="evidence-heading" className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
         <div>
           <h2 id="evidence-heading" className="font-display text-2xl font-semibold">
-            Evidence Kavach checked
+            Evidence SecondLook checked
           </h2>
           <p className="mt-1 text-sm text-muted">Hard evidence comes from code checks and cannot be overruled by the AI.</p>
           <ul className="mt-4">

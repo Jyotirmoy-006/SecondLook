@@ -4,18 +4,18 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-val apiUrl = (findProperty("kavachApiUrl") as String? ?: "https://kavach-shield.vercel.app").trimEnd('/')
-require(apiUrl.startsWith("https://")) { "kavachApiUrl must use https" }
+val apiUrl = (findProperty("secondlookApiUrl") as String? ?: "https://secondlook.vercel.app").trimEnd('/')
+require(apiUrl.startsWith("https://")) { "secondlookApiUrl must use https" }
 
 android {
-    namespace = "app.kavach.guard"
+    namespace = "app.secondlook.guard"
     // Compose 2026.12 libraries require compiling against API 37.1.
     compileSdk {
         version = release(37) { minorApiLevel = 1 }
     }
 
     defaultConfig {
-        applicationId = "app.kavach.guard"
+        applicationId = "app.secondlook.guard"
         minSdk = 26
         targetSdk = 37
         versionCode = 1
@@ -27,12 +27,12 @@ android {
         // CI passes a keystore through environment variables. Without one, release
         // builds fall back to the debug key so the APK is still installable.
         create("release") {
-            val ks = System.getenv("KAVACH_KEYSTORE")
+            val ks = System.getenv("SECONDLOOK_KEYSTORE")
             if (ks != null && file(ks).exists()) {
                 storeFile = file(ks)
-                storePassword = System.getenv("KAVACH_KEYSTORE_PASSWORD")
-                keyAlias = System.getenv("KAVACH_KEY_ALIAS")
-                keyPassword = System.getenv("KAVACH_KEY_PASSWORD")
+                storePassword = System.getenv("SECONDLOOK_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("SECONDLOOK_KEY_ALIAS")
+                keyPassword = System.getenv("SECONDLOOK_KEY_PASSWORD")
             } else {
                 initWith(getByName("debug"))
             }

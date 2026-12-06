@@ -9,12 +9,12 @@ const instrument = Instrument_Sans({ variable: "--font-instrument", subsets: ["l
 const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], weight: ["400", "600"] });
 
 export const metadata: Metadata = {
-  title: { default: "Kavach: a second opinion before you click or pay", template: "%s · Kavach" },
+  title: { default: "SecondLook: check it before you click or pay", template: "%s · SecondLook" },
   description:
-    "Paste a message, link, screenshot or QR code. Kavach explains whether it is a scam, shows the exact tricks used, and tells you what to do next.",
-  applicationName: "Kavach",
+    "Paste a message, link, screenshot or QR code. SecondLook explains whether it is a scam, shows the exact tricks used, and tells you what to do next.",
+  applicationName: "SecondLook",
   openGraph: {
-    title: "Kavach: scam second opinion",
+    title: "SecondLook: scam second opinion",
     description: "See the tricks inside a scam message before you click or pay.",
     type: "website",
   },

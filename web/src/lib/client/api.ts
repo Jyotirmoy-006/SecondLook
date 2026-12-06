@@ -20,7 +20,7 @@ export async function analyze(req: AnalyzeRequest, signal?: AbortSignal): Promis
       signal,
     });
   } catch {
-    throw new ApiError("Could not reach Kavach. Check your internet connection.", 0);
+    throw new ApiError("Could not reach SecondLook. Check your internet connection.", 0);
   }
   const json: unknown = await res.json().catch(() => null);
   if (!res.ok) {

@@ -1,4 +1,4 @@
-package app.kavach.guard.ui
+package app.secondlook.guard.ui
 
 import android.content.Context
 import android.content.Intent
@@ -37,13 +37,13 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import app.kavach.guard.KavachApp
-import app.kavach.guard.core.Masker
-import app.kavach.guard.data.HistoryItem
-import app.kavach.guard.net.AnalysisResult
-import app.kavach.guard.net.ApiResult
-import app.kavach.guard.ui.theme.K
-import app.kavach.guard.ui.theme.KavachTheme
+import app.secondlook.guard.SecondLookApp
+import app.secondlook.guard.core.Masker
+import app.secondlook.guard.data.HistoryItem
+import app.secondlook.guard.net.AnalysisResult
+import app.secondlook.guard.net.ApiResult
+import app.secondlook.guard.ui.theme.K
+import app.secondlook.guard.ui.theme.SecondLookTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
@@ -63,7 +63,7 @@ class CheckActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val input = parse(intent)
         setContent {
-            KavachTheme {
+            SecondLookTheme {
                 Column(
                     Modifier
                         .fillMaxSize()
@@ -72,10 +72,10 @@ class CheckActivity : ComponentActivity() {
                         .verticalScroll(rememberScrollState())
                         .padding(20.dp),
                 ) {
-                    Eyebrow("Kavach · second opinion", K.Brass)
+                    Eyebrow("SecondLook · second opinion", K.Brass)
                     Spacer(Modifier.height(16.dp))
                     when (input) {
-                        null -> Text("Nothing to check. Share a message, link or screenshot to Kavach.", style = MaterialTheme.typography.bodyLarge)
+                        null -> Text("Nothing to check. Share a message, link or screenshot to SecondLook.", style = MaterialTheme.typography.bodyLarge)
                         is Input.Stored -> Shown(input.item.result)
                         else -> Checking(input)
                     }
@@ -86,12 +86,12 @@ class CheckActivity : ComponentActivity() {
 
     @Composable
     private fun Shown(result: AnalysisResult) {
-        ResultContent(result) { Browser.open(this, "${(application as KavachApp).store.apiBaseUrl}/recover") }
+        ResultContent(result) { Browser.open(this, "${(application as SecondLookApp).store.apiBaseUrl}/recover") }
     }
 
     @Composable
     private fun Checking(input: Input) {
-        val store = (application as KavachApp).store
+        val store = (application as SecondLookApp).store
         var result by remember { mutableStateOf<AnalysisResult?>(null) }
         var error by remember { mutableStateOf<String?>(null) }
         var attempt by remember { mutableIntStateOf(0) }
@@ -102,7 +102,7 @@ class CheckActivity : ComponentActivity() {
                 is Input.Text -> store.api().checkText(Masker.mask(input.value).text, source = null, language = store.language)
                 is Input.Image -> {
                     val b64 = withContext(Dispatchers.IO) { encodeImage(this@CheckActivity, input.uri) }
-                    if (b64 == null) ApiResult.Failed("Kavach could not read that image.", retryable = false)
+                    if (b64 == null) ApiResult.Failed("SecondLook could not read that image.", retryable = false)
                     else store.api().checkImage(b64, store.language)
                 }
                 is Input.Stored -> ApiResult.Ok(input.item.result)
@@ -134,7 +134,7 @@ class CheckActivity : ComponentActivity() {
 
     private fun parse(intent: Intent): Input? {
         intent.getStringExtra(EXTRA_HISTORY_ID)?.let { id ->
-            (application as KavachApp).store.findHistory(id)?.let { return Input.Stored(it) }
+            (application as SecondLookApp).store.findHistory(id)?.let { return Input.Stored(it) }
         }
         return when (intent.action) {
             Intent.ACTION_PROCESS_TEXT -> intent.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)?.toString()?.takeIf { it.isNotBlank() }?.let { Input.Text(it) }

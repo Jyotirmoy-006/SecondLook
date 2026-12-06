@@ -121,7 +121,7 @@ export function ScreenshotFrame({ src, style, imgStyle }: { src: string; style?:
         {["#c8371f", "#e3ad45", "#1d7556"].map((c) => (
           <span key={c} style={{ width: 14, height: 14, borderRadius: 7, background: c }} />
         ))}
-        <span style={{ marginLeft: 18, fontFamily: F.mono, fontSize: 16, color: C.muted }}>kavach · scam second opinion</span>
+        <span style={{ marginLeft: 18, fontFamily: F.mono, fontSize: 16, color: C.muted }}>secondlook · scam second opinion</span>
       </div>
       <div style={{ overflow: "hidden", height: "calc(100% - 44px)" }}>
         <Img src={staticFile(src)} style={{ width: "100%", display: "block", ...imgStyle }} />

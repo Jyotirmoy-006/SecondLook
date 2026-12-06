@@ -1,4 +1,4 @@
-package app.kavach.guard.core
+package app.secondlook.guard.core
 
 /**
  * Hides OTPs, card numbers, Aadhaar and PAN numbers before any text leaves the

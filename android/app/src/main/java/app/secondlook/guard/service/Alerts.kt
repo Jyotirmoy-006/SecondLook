@@ -1,4 +1,4 @@
-package app.kavach.guard.service
+package app.secondlook.guard.service
 
 import android.Manifest
 import android.app.PendingIntent
@@ -9,10 +9,10 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import app.kavach.guard.KavachApp
-import app.kavach.guard.R
-import app.kavach.guard.data.HistoryItem
-import app.kavach.guard.ui.CheckActivity
+import app.secondlook.guard.SecondLookApp
+import app.secondlook.guard.R
+import app.secondlook.guard.data.HistoryItem
+import app.secondlook.guard.ui.CheckActivity
 
 /** Posts the warning a user sees when a scam message arrives. */
 object Alerts {
@@ -39,7 +39,7 @@ object Alerts {
             reasons.forEach { append("\n• ").append(it) }
             append("\nTap to see why and what to do.")
         }
-        val notification = NotificationCompat.Builder(context, KavachApp.CHANNEL_ALERTS)
+        val notification = NotificationCompat.Builder(context, SecondLookApp.CHANNEL_ALERTS)
             .setSmallIcon(R.drawable.ic_stat_shield)
             .setColor(if (r.isDangerous) 0xFFC8371F.toInt() else 0xFFB86E00.toInt())
             .setContentTitle(headline)

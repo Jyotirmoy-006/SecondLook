@@ -22,7 +22,7 @@ export function Wordmark() {
   return (
     <span className="flex items-center gap-2.5">
       <LogoMark />
-      <span className="font-display text-[1.45rem] font-semibold leading-none tracking-tight">Kavach</span>
+      <span className="font-display text-[1.45rem] font-semibold leading-none tracking-tight">SecondLook</span>
     </span>
   );
 }

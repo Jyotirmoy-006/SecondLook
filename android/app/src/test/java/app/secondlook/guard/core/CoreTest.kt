@@ -1,6 +1,6 @@
-package app.kavach.guard.core
+package app.secondlook.guard.core
 
-import app.kavach.guard.service.RateBudget
+import app.secondlook.guard.service.RateBudget
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
