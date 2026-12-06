@@ -5,7 +5,7 @@ import { maskSensitive } from "./mask";
 import type { LinkNetwork } from "./net";
 import { runRules } from "./rules";
 import type { AnalysisResult, AnalyzeRequest, Highlight, LinkReport, Signal, Span, UpiReport } from "./schema";
-import { fuse, verdictFor } from "./score";
+import { fuse, hardFloor as hardFloorOf, verdictFor } from "./score";
 import { senderSignals } from "./sender";
 import { parseUpiUri, upiSignals } from "./upi";
 import { analyzeUrlStatic, extractUrls, normalizeUrl, type FoundUrl } from "./url";
@@ -68,6 +68,22 @@ async function runLinks(found: FoundUrl[], net: LinkNetwork): Promise<LinkReport
   return Promise.all(found.map((f) => analyzeLink(f.raw, net)));
 }
 
+/**
+ * A bank transaction alert in the standard format: a debit/credit with a masked
+ * account, a toll-free 1800/1860 helpline, and no link. Scam versions use a
+ * mobile number, a link or a request instead.
+ */
+export function looksLikeGenuineAlert(text: string, found: FoundUrl[], signals: Signal[]): boolean {
+  if (found.length > 0) return false;
+  // Naming the bank and giving a helpline are expected in this format; anything else is not.
+  const expected = new Set(["authority", "contact-number"]);
+  if (signals.some((s) => !s.trust && !expected.has(s.id) && s.severity !== "low" && s.severity !== "info")) return false;
+  const txn = /\b(?:debited|credited)\b/i.test(text) && /\b(?:a\/c|acct|account)\b[^\n]{0,12}(?:x{2,}|\*{2,})\d{3,4}/i.test(text);
+  const tollFree = /\b18(?:00|60)\s?-?\d{3}\s?-?\d{3,4}\b/.test(text);
+  const mobile = /(?:\+91[\s-]?)?\b[6-9]\d{9}\b/.test(text);
+  return txn && tollFree && !mobile;
+}
+
 function staticFacts(found: FoundUrl[]): string[] {
   const facts: string[] = [];
   for (const f of found) {
@@ -127,6 +143,9 @@ export async function analyzeContent(req: AnalyzeRequest, deps: EngineDeps): Pro
           facts: [
             ...staticFacts(found),
             ...signals.filter((s) => (s.floor ?? 0) >= 70).map((s) => `Rule check: ${s.title}`),
+            ...(looksLikeGenuineAlert(text, found, signals)
+              ? ["Format check: matches a standard bank transaction alert (masked account, toll-free 1800/1860 helpline, no link, no request). Treat as likely genuine unless the content asks for something."]
+              : []),
           ],
           channel: channelOf(req),
         }, AbortSignal.timeout(AI_DEADLINE_MS))
@@ -200,11 +219,25 @@ export async function analyzeContent(req: AnalyzeRequest, deps: EngineDeps): Pro
     }
   }
 
-  const fused = fuse({ signals, aiScore: ai?.riskScore });
+  // A message in the standard bank-alert format, with no hard evidence, asks for
+  // nothing and links nowhere, so the AI alone may call it "suspicious" at most.
+  const genuineAlert = looksLikeGenuineAlert(text, found, signals) && hardFloorOf(signals) === 0;
+  if (genuineAlert) {
+    signals.push({
+      id: "genuine-alert-format",
+      source: "rules",
+      severity: "info",
+      trust: true,
+      title: "Matches a standard bank alert",
+      detail: "A masked account number, a toll-free 1800/1860 helpline and no link or request is how real bank alerts look. If you did not make this payment, call the number on the back of your card.",
+    });
+  }
+  const aiScore = ai && genuineAlert ? Math.min(ai.riskScore, 45) : ai?.riskScore;
+  const fused = fuse({ signals, aiScore });
   const ordered = [...signals].sort((a, b) => (b.floor ?? 0) - (a.floor ?? 0));
   // If code evidence overruled the AI, its wording ("looks safe") would contradict
   // the verdict, so fall back to the evidence-based text.
-  const aiAgrees = ai !== undefined && verdictFor(ai.riskScore) === fused.verdict;
+  const aiAgrees = ai !== undefined && verdictFor(aiScore ?? ai.riskScore) === fused.verdict && aiScore === ai.riskScore;
   if (ai && !aiAgrees && fused.score > ai.riskScore) {
     aiNote = "SecondLook's code checks found hard evidence the AI missed, so they set the verdict.";
   }

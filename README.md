@@ -191,11 +191,18 @@ Details: [SECURITY.md](SECURITY.md) · [Privacy page](https://secondlook-six.ver
 
 | Suite | Count | What it covers |
 |---|---|---|
-| Web unit tests (Vitest) | 131 | Masking, rules (true and false positives), URL and lookalike analysis, SSRF guard, UPI parsing, score fusion, prompt-injection handling, invented quotes, AI failure, API handler (415/400/413/429, no input echo), rate-limit keys |
+| Web unit tests (Vitest) | 134 | Masking, rules (true and false positives), URL and lookalike analysis, SSRF guard, UPI parsing, score fusion, prompt-injection handling, invented quotes, AI failure, API handler (415/400/413/429, no input echo), rate-limit keys |
 | Web end-to-end (Playwright + axe) | 20 | Scam, safe and lookalike-link flows on desktop and mobile; recovery wizard; CSP nonce and security headers; no serious WCAG A/AA issues on any page |
 | Android unit tests (JUnit + MockWebServer) | 30 | Masker, pre-filter, unknown senders, trusted domains, Link Guard bypass cases, API client (parsing, 429, errors, HTTPS only) |
 
-**Accuracy benchmark.** `web/src/lib/analysis/benchmark.test.ts` runs 30 labelled messages in the style of real Indian SMS and WhatsApp texts (16 scams, 14 genuine) through the engine with the AI and network switched off, the worst case. Result: **16/16 scams flagged and 0/14 genuine messages flagged.** It is a small hand-written set, not a field study, and it runs on every push so regressions fail the build.
+**Accuracy benchmark.** 30 labelled messages in the style of real Indian SMS and WhatsApp texts (16 scams, 14 genuine; `web/src/lib/analysis/benchmark-data.ts`) are checked two ways:
+
+| Mode | Scams flagged | Genuine messages flagged | How to run |
+|---|---|---|---|
+| Rules only (AI and network off, the worst case) | 16/16 | 0/14 | `npm test`, runs in CI on every push |
+| Live deployment with Gemini on | 16/16 (all "Very likely a scam") | 0/14 | `npx tsx scripts/eval-live.ts` |
+
+The live run first flagged a genuine SBI debit alert as a scam, because the AI distrusted its "Not you? Call 1800…" line. SecondLook now recognises the standard bank-alert format (masked account, toll-free 1800/1860 helpline, no link, no request) and stops the AI alone from calling it dangerous, while the same alert with a mobile number is still flagged. This is a small hand-written set, not a field study.
 
 **CI** (`.github/workflows/ci.yml`) runs on every push: dependency audit, lint, typecheck, unit tests, production build, end-to-end tests, Android lint, Android unit tests and the Android build.
 

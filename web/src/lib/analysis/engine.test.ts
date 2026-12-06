@@ -165,3 +165,27 @@ describe("prompt hardening", () => {
     expect(safeAppName("a".repeat(90))).toHaveLength(40);
   });
 });
+
+describe("genuine bank alert format", () => {
+  it("recognises a standard debit alert and rejects scam variants", async () => {
+    const { looksLikeGenuineAlert } = await import("./engine");
+    const ok = "Rs 1,250.00 debited from A/c XX4521 on 05-12-26 to VPA swiggy@icici. Not you? Call 18002586161 -SBI";
+    expect(looksLikeGenuineAlert(ok, [], [])).toBe(true);
+    expect(looksLikeGenuineAlert("Rs 1,250 debited from A/c XX4521. Not you? Call 9876501234 now", [], [])).toBe(false);
+    expect(looksLikeGenuineAlert(ok, [{ raw: "x.top", span: { start: 0, end: 5 } }], [])).toBe(false);
+  });
+});
+
+describe("AI cannot condemn a standard bank alert on its own", () => {
+  const alert = "Rs 1,250.00 debited from A/c XX4521 on 05-12-26 to VPA swiggy@icici. Not you? Call 18002586161 -SBI";
+  it("caps an over-cautious AI below dangerous for the genuine format", async () => {
+    const r = await analyzeContent({ kind: "text", text: alert, language: "en" }, { net: quietNet(), ai: aiReturning({ riskScore: 90 }) });
+    expect(r.verdict).not.toBe("dangerous");
+    expect(r.signals.some((s) => s.id === "genuine-alert-format")).toBe(true);
+  });
+  it("still flags the scam variant with a mobile number", async () => {
+    const scam = "Rs 1,250 debited from A/c XX4521. Not you? Call 9876501234 now to block it";
+    const r = await analyzeContent({ kind: "text", text: scam, language: "en" }, { net: quietNet(), ai: aiReturning({ riskScore: 90 }) });
+    expect(r.verdict).toBe("dangerous");
+  });
+});
