@@ -160,6 +160,22 @@ const RULES: Rule[] = [
     ],
   },
   {
+    // Task-job and investment scams cause some of the largest losses in India, often with no link at all.
+    id: "task-or-investment",
+    tactic: "greed",
+    severity: "high",
+    floor: 45,
+    title: "Task-job or investment scam pattern",
+    detail:
+      "Paid “tasks” like liking videos, and investments with guaranteed weekly returns, start with small payouts and end with you paying a big “deposit” you never get back.",
+    patterns: [
+      /\b(?:like|rate|review|subscribe)\b[^.\n]{0,20}\b(?:videos?|hotels?|products?|channels?|posts?)\b[^.\n]{0,40}\b(?:earn|paid|income|₹|rs\.?|inr)\b/giu,
+      /\b(?:guaranteed|assured|fixed)\s+(?:\d+\s?%\s+)?(?:returns?|profits?|income)\b/giu,
+      /\b\d+\s?%\s+(?:returns?|profits?)\s+(?:every|per|each)\s+(?:day|week|month)\b/giu,
+      /\b(?:crypto|forex|stock|trading|investment)\s+(?:trading\s+)?(?:group|tips|channel)\b/giu,
+    ],
+  },
+  {
     id: "upfront-fee",
     tactic: "payment_trick",
     severity: "high",

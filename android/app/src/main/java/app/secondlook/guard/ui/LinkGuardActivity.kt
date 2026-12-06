@@ -117,7 +117,7 @@ class LinkGuardActivity : ComponentActivity() {
                     else -> {
                         Text("Checking this link before it opens…", style = MaterialTheme.typography.titleLarge)
                         LinearProgressIndicator(Modifier.fillMaxWidth(), color = K.Brass, trackColor = K.Paper2)
-                        Text("Lookalike domains, website age, hidden redirects and Google Safe Browsing.", style = MaterialTheme.typography.bodyMedium, color = K.Muted)
+                        Text("Lookalike domains, website age and hidden redirects.", style = MaterialTheme.typography.bodyMedium, color = K.Muted)
                         Spacer(Modifier.height(4.dp))
                         TextButton(onClick = { openAndFinish(url) }) { Text("Skip check", color = K.Muted) }
                     }

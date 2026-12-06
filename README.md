@@ -135,6 +135,10 @@ Without a Gemini key, SecondLook still works using its rule and link checks, and
 4. Deploy.
 5. In GitHub → Settings → Variables, set `SECONDLOOK_API_URL` to your Vercel URL. Then run **Actions → Release Android APK** to publish the APK.
 
+## Accuracy check
+
+`web/src/lib/analysis/benchmark.test.ts` runs 30 labelled messages written in the style of real Indian SMS and WhatsApp texts (16 scams, 14 genuine) through the engine with the AI and network turned off, the worst case. Result: **16/16 scams flagged, 0/14 genuine messages flagged**. It runs in CI on every push, so a rule change that breaks it fails the build. This is a small hand-written set, not a field study.
+
 ## Business model
 
 - **Free for individuals.** The web checker and Android Guard.

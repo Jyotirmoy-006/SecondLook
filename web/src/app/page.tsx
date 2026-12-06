@@ -12,7 +12,7 @@ const LAYERS = [
   {
     n: "02",
     title: "Link forensics",
-    body: "Unrolls short links safely, spots lookalike bank domains (hdfcbamk, pаytm with a Cyrillic а), checks how many days old the site is, and asks Google Safe Browsing.",
+    body: "Unrolls short links safely, spots lookalike bank domains (hdfcbamk, pаytm with a Cyrillic а), checks how many days old the site is, and follows every redirect to the real destination.",
   },
   {
     n: "03",
