@@ -123,7 +123,7 @@ export function Checker({ intro }: { intro: React.ReactNode }) {
       <div>
       <form
         onSubmit={submit}
-        className="relative rounded-sm border-2 border-ink bg-[#fffdf8] shadow-[8px_8px_0_#0f1f1b]"
+        className="relative rounded-sm border-2 border-ink bg-[#fffdf8] shadow-[8px_8px_0_#121a2e]"
         aria-describedby={error ? ids.error : undefined}
       >
         <div role="tablist" aria-label="What do you want to check?" className="flex border-b-2 border-ink">

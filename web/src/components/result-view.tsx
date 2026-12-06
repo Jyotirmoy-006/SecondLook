@@ -80,7 +80,7 @@ export function ResultView({ result, onReset }: { result: AnalysisResult; onRese
   return (
     <article aria-labelledby="verdict-heading" className="space-y-12">
       {/* Verdict slip */}
-      <section className={`relative overflow-hidden rounded-sm border-2 ${ui.ring} bg-[#fffdf8] p-6 shadow-[8px_8px_0_#0f1f1b] sm:p-9`}>
+      <section className={`relative overflow-hidden rounded-sm border-2 ${ui.ring} bg-[#fffdf8] p-6 shadow-[8px_8px_0_#121a2e] sm:p-9`}>
         <div className="kolam-ink-bg pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
         <div className="relative grid gap-8 md:grid-cols-[1fr_auto]">
           <div>

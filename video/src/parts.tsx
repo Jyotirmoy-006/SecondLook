@@ -54,7 +54,7 @@ export function Shield({ size = 120 }: { size?: number }) {
 
 export const APPS = {
   Messages: { color: "#1a73e8", letter: "✉" },
-  WhatsApp: { color: "#25d366", letter: "✆" },
+  WhatsApp: { color: "#4a5874", letter: "✆" },
   Gmail: { color: "#ea4335", letter: "M" },
   Telegram: { color: "#2aabee", letter: "➤" },
   Instagram: { color: "#d6336c", letter: "◎" },
@@ -92,7 +92,7 @@ export function Phone({ children, scale = 1, wallpaper = false, style }: { child
         width: 430 * scale,
         height: 880 * scale,
         borderRadius: 66 * scale,
-        background: "#0b1513",
+        background: "#0b111f",
         padding: 14 * scale,
         boxShadow: "0 50px 120px rgba(0,0,0,0.45), inset 0 0 0 2px rgba(255,255,255,0.06)",
         flexShrink: 0,
@@ -107,7 +107,7 @@ export function Phone({ children, scale = 1, wallpaper = false, style }: { child
           borderRadius: 52 * scale,
           overflow: "hidden",
           background: wallpaper
-            ? "radial-gradient(120% 80% at 20% 10%, #3a5a4f 0%, #1c3530 45%, #0e1d1a 100%)"
+            ? "radial-gradient(120% 80% at 20% 10%, #3e4e74 0%, #1f2b49 45%, #0e1527 100%)"
             : "#ece6da",
         }}
       >
@@ -120,11 +120,11 @@ export function Phone({ children, scale = 1, wallpaper = false, style }: { child
             fontFamily: F.sans,
             fontWeight: 600,
             fontSize: 15 * scale,
-            color: wallpaper ? "rgba(255,255,255,0.85)" : "rgba(15,31,27,0.75)",
+            color: wallpaper ? "rgba(255,255,255,0.85)" : "rgba(18,26,46,0.75)",
           }}
         >
           <span>9:41</span>
-          <span style={{ width: 96 * scale, height: 26 * scale, borderRadius: 20, background: "#0b1513" }} />
+          <span style={{ width: 96 * scale, height: 26 * scale, borderRadius: 20, background: "#0b111f" }} />
           <span>5G ▮▮▮</span>
         </div>
         {children}
@@ -145,7 +145,7 @@ export function Notification({ app, from, text, style }: { app: AppName; from: s
         ...style,
       }}
     >
-      <div style={{ fontSize: 14, color: "rgba(15,31,27,0.6)", display: "flex", gap: 8, alignItems: "center" }}>
+      <div style={{ fontSize: 14, color: "rgba(18,26,46,0.6)", display: "flex", gap: 8, alignItems: "center" }}>
         <AppIcon app={app} size={20} />
         <span style={{ fontWeight: 600 }}>{app}</span> · now
       </div>

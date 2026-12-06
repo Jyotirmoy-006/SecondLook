@@ -19,14 +19,14 @@ export function PhoneDemo() {
           {/* chat backdrop */}
           <div className="mt-6 space-y-3 px-4">
             <div className="w-[70%] rounded-lg rounded-tl-none bg-white px-3 py-2 text-[11px] shadow-sm">Hi beta, did you eat?</div>
-            <div className="ml-auto w-[60%] rounded-lg rounded-tr-none bg-[#d8f3c8] px-3 py-2 text-[11px] shadow-sm">Yes Amma, call you tonight</div>
+            <div className="ml-auto w-[60%] rounded-lg rounded-tr-none bg-[#e1e8f6] px-3 py-2 text-[11px] shadow-sm">Yes Amma, call you tonight</div>
             <div className="w-[55%] rounded-lg rounded-tl-none bg-white px-3 py-2 text-[11px] shadow-sm">OK 👍</div>
           </div>
 
           {/* incoming notification */}
           <div className="absolute inset-x-3 top-10 rounded-2xl bg-white/95 p-3 shadow-lg" style={{ animation: `notif-in ${loop}` }}>
             <div className="flex items-center gap-2 text-[10px] text-ink/60">
-              <span className="grid h-4 w-4 place-items-center rounded-full bg-[#25d366] text-[8px] text-white">✆</span>
+              <span className="grid h-4 w-4 place-items-center rounded-full bg-[#4a5874] text-[8px] text-white">✆</span>
               WhatsApp · +91 91234 56780 · now
             </div>
             <p className="mt-1.5 text-[11.5px] leading-snug">
@@ -38,7 +38,7 @@ export function PhoneDemo() {
           <div className="absolute inset-x-3 top-[150px] rounded-2xl border-2 border-danger bg-[#fffdf8] p-4 shadow-xl" style={{ animation: `guard-in ${loop}` }}>
             <div className="flex items-center gap-2">
               <svg viewBox="0 0 40 40" className="h-6 w-6" aria-hidden="true">
-                <path d="M20 2.5 L35 8 V19 C35 28.5 28.5 34.8 20 37.5 C11.5 34.8 5 28.5 5 19 V8 Z" fill="#0f1f1b" />
+                <path d="M20 2.5 L35 8 V19 C35 28.5 28.5 34.8 20 37.5 C11.5 34.8 5 28.5 5 19 V8 Z" fill="#121a2e" />
                 <circle cx="20" cy="19.5" r="4" fill="#e3ad45" />
               </svg>
               <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-danger">SecondLook · scam 91/100</span>

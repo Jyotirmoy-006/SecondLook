@@ -136,7 +136,7 @@ export function Problem() {
                     width: 70,
                     height: 70,
                     borderRadius: 35,
-                    background: "rgba(15,31,27,0.35)",
+                    background: "rgba(18,26,46,0.35)",
                     transform: `scale(${0.4 + ripple * 1.6})`,
                     opacity: frame >= tapAt ? 1 - ripple : 0,
                   }}
@@ -211,13 +211,13 @@ export function WebDemo() {
             borderRadius: 16,
             overflow: "hidden",
             border: `3px solid ${C.ink}`,
-            boxShadow: "18px 18px 0 #0f1f1b, 0 40px 90px rgba(0,0,0,0.25)",
+            boxShadow: "18px 18px 0 #121a2e, 0 40px 90px rgba(0,0,0,0.25)",
             background: C.card,
             transform: `translateY(${(1 - enter) * 160}px) rotateX(${(1 - enter) * 12}deg)`,
           }}
         >
           <div style={{ height: 46, background: C.paper2, display: "flex", alignItems: "center", gap: 10, padding: "0 18px", borderBottom: `2px solid ${C.ink}` }}>
-            {["#c8371f", "#e3ad45", "#1d7556"].map((c) => (
+            {["#c8371f", "#e3ad45", "#2459a8"].map((c) => (
               <span key={c} style={{ width: 14, height: 14, borderRadius: 7, background: c }} />
             ))}
             <span style={{ marginLeft: 16, flex: 1, maxWidth: 520, background: "#fff", borderRadius: 8, padding: "5px 14px", fontFamily: F.sans, fontSize: 17, color: C.muted }}>
@@ -336,11 +336,11 @@ const CHATS = [
 function ChatList() {
   return (
     <div style={{ padding: "8px 0", fontFamily: F.sans }}>
-      <div style={{ padding: "6px 24px 14px", fontSize: 30, fontWeight: 600, color: "#1f3b33" }}>Chats</div>
+      <div style={{ padding: "6px 24px 14px", fontSize: 30, fontWeight: 600, color: "#23304f" }}>Chats</div>
       {CHATS.map((c) => (
         <div key={c.name} style={{ display: "flex", gap: 14, padding: "12px 24px", alignItems: "center" }}>
-          <span style={{ width: 48, height: 48, borderRadius: 24, background: "#c9d8d1", display: "grid", placeItems: "center", fontWeight: 600, color: "#1f3b33" }}>{c.name[0]}</span>
-          <div style={{ flex: 1, borderBottom: "1px solid rgba(15,31,27,0.08)", paddingBottom: 12 }}>
+          <span style={{ width: 48, height: 48, borderRadius: 24, background: "#d3d9e6", display: "grid", placeItems: "center", fontWeight: 600, color: "#23304f" }}>{c.name[0]}</span>
+          <div style={{ flex: 1, borderBottom: "1px solid rgba(18,26,46,0.08)", paddingBottom: 12 }}>
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: 18, fontWeight: 600, color: C.ink }}>
               {c.name}
               <span style={{ fontSize: 13, color: C.muted, fontWeight: 400 }}>{c.time}</span>
@@ -407,8 +407,8 @@ export function Android() {
           ) : (
             <>
               <div style={{ background: "#e3ddcf", height: "100%", fontFamily: F.sans }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "8px 20px 14px", borderBottom: "1px solid rgba(15,31,27,0.1)", background: "#ece6da" }}>
-                  <span style={{ width: 40, height: 40, borderRadius: 20, background: "#c9d8d1", display: "grid", placeItems: "center", fontWeight: 600 }}>H</span>
+                <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "8px 20px 14px", borderBottom: "1px solid rgba(18,26,46,0.1)", background: "#ece6da" }}>
+                  <span style={{ width: 40, height: 40, borderRadius: 20, background: "#d3d9e6", display: "grid", placeItems: "center", fontWeight: 600 }}>H</span>
                   <div>
                     <div style={{ fontWeight: 600, fontSize: 18 }}>HDFC Rewards</div>
                     <div style={{ fontSize: 13, color: C.muted }}>+91 70045 88120</div>
@@ -419,7 +419,7 @@ export function Android() {
                   <div style={{ color: "#1a5fb4", textDecoration: "underline", marginTop: 6 }}>hdfcbamk-rewards.com</div>
                 </div>
               </div>
-              <div style={{ position: "absolute", left: 90, top: 196, width: 64, height: 64, borderRadius: 32, background: "rgba(15,31,27,0.3)", transform: `scale(${0.5 + tap})`, opacity: tap > 0 && tap < 1 ? 1 - tap : 0 }} />
+              <div style={{ position: "absolute", left: 90, top: 196, width: 64, height: 64, borderRadius: 32, background: "rgba(18,26,46,0.3)", transform: `scale(${0.5 + tap})`, opacity: tap > 0 && tap < 1 ? 1 - tap : 0 }} />
               <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, transform: `translateY(${(1 - sheet) * 105}%)`, background: C.paper, borderTopLeftRadius: 30, borderTopRightRadius: 30, padding: "26px 26px 40px", boxShadow: "0 -10px 40px rgba(0,0,0,0.2)" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                   <Shield size={28} />
@@ -463,12 +463,12 @@ export function Recover() {
             <div style={{ fontFamily: F.sans, fontSize: 46, color: "rgba(255,255,255,0.9)", marginTop: 26 }}>The first hour matters most.</div>
           </Rise>
         </div>
-        <div style={{ width: 660, background: C.card, borderRadius: 8, padding: 42, boxShadow: "14px 14px 0 rgba(15,31,27,0.6)" }}>
+        <div style={{ width: 660, background: C.card, borderRadius: 8, padding: 42, boxShadow: "14px 14px 0 rgba(18,26,46,0.6)" }}>
           {items.map((t, i) => {
             const at = 36 + i * 30;
             const p = interpolate(frame, [at, at + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
             return (
-              <div key={t} style={{ display: "flex", alignItems: "center", gap: 22, padding: "16px 0", borderBottom: i < items.length - 1 ? "1px solid rgba(15,31,27,0.12)" : "none", opacity: 0.35 + p * 0.65 }}>
+              <div key={t} style={{ display: "flex", alignItems: "center", gap: 22, padding: "16px 0", borderBottom: i < items.length - 1 ? "1px solid rgba(18,26,46,0.12)" : "none", opacity: 0.35 + p * 0.65 }}>
                 <div style={{ width: 44, height: 44, borderRadius: 22, background: p > 0.5 ? C.safe : "transparent", border: `3px solid ${p > 0.5 ? C.safe : C.ink}`, color: "#fff", display: "grid", placeItems: "center", fontSize: 24, transform: `scale(${0.85 + p * 0.15})` }}>
                   {p > 0.5 ? "✓" : ""}
                 </div>

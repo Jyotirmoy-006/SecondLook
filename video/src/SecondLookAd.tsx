@@ -74,7 +74,7 @@ function musicVolume(f: number): number {
 }
 
 export const SecondLookAd: FC = () => (
-  <AbsoluteFill style={{ background: "#0f1f1b" }}>
+  <AbsoluteFill style={{ background: "#121a2e" }}>
     <Html5Audio src={staticFile("music.wav")} volume={musicVolume} />
     <TransitionSeries>
       {SCENES.map((s, i) => {

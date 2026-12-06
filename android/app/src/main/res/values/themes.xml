@@ -12,7 +12,7 @@
         <item name="android:backgroundDimEnabled">true</item>
     </style>
 
-    <color name="ink">#FF0F1F1B</color>
+    <color name="ink">#FF121A2E</color>
     <color name="paper">#FFF4EEE3</color>
     <color name="brass">#FFE3AD45</color>
 </resources>

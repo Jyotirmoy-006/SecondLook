@@ -90,7 +90,7 @@ export function RecoveryWizard() {
                           id={`step-${s.id}`}
                           checked={checked}
                           onChange={() => toggleDone(s.id)}
-                          className="mt-1 h-5 w-5 shrink-0 accent-[#1d7556]"
+                          className="mt-1 h-5 w-5 shrink-0 accent-[#2459a8]"
                         />
                         <div className={checked ? "opacity-55" : ""}>
                           <label htmlFor={`step-${s.id}`} className={`cursor-pointer font-semibold ${checked ? "line-through" : ""}`}>
@@ -144,7 +144,7 @@ export function RecoveryWizard() {
           </div>
         </div>
         <div className="relative">
-          <pre className="h-full min-h-80 whitespace-pre-wrap rounded-sm border-2 border-ink bg-[#fffdf8] p-6 font-mono text-[0.85rem] leading-relaxed shadow-[6px_6px_0_#0f1f1b]" aria-label="Complaint draft">
+          <pre className="h-full min-h-80 whitespace-pre-wrap rounded-sm border-2 border-ink bg-[#fffdf8] p-6 font-mono text-[0.85rem] leading-relaxed shadow-[6px_6px_0_#121a2e]" aria-label="Complaint draft">
             {complaint}
           </pre>
           <button

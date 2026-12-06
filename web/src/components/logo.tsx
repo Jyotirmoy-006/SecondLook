@@ -1,7 +1,7 @@
 export function LogoMark({ className = "h-8 w-8" }: { className?: string }) {
   return (
     <svg viewBox="0 0 40 40" className={className} aria-hidden="true">
-      <path d="M20 2.5 L35 8 V19 C35 28.5 28.5 34.8 20 37.5 C11.5 34.8 5 28.5 5 19 V8 Z" fill="#0f1f1b" />
+      <path d="M20 2.5 L35 8 V19 C35 28.5 28.5 34.8 20 37.5 C11.5 34.8 5 28.5 5 19 V8 Z" fill="#121a2e" />
       <path
         d="M20 9 C25 14 26 15 29 19.5 C26 24 25 25 20 30 C15 25 14 24 11 19.5 C14 15 15 14 20 9Z"
         fill="none"

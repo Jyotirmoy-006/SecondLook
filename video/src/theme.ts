@@ -3,8 +3,8 @@ import { loadFont as loadInstrument } from "@remotion/google-fonts/InstrumentSan
 import { loadFont as loadMono } from "@remotion/google-fonts/JetBrainsMono";
 
 export const C = {
-  ink: "#0f1f1b",
-  ink2: "#163029",
+  ink: "#121a2e",
+  ink2: "#1b2642",
   paper: "#f4eee3",
   paper2: "#ebe2d2",
   card: "#fffdf8",
@@ -12,8 +12,8 @@ export const C = {
   brass2: "#e3ad45",
   danger: "#c8371f",
   dangerSoft: "#f6d6cc",
-  safe: "#1d7556",
-  muted: "#5c6a64",
+  safe: "#2459a8",
+  muted: "#5c6479",
 };
 
 export const F = {

@@ -11,8 +11,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
 object K {
-    val Ink = Color(0xFF0F1F1B)
-    val Ink2 = Color(0xFF163029)
+    val Ink = Color(0xff121a2e)
+    val Ink2 = Color(0xff1b2642)
     val Paper = Color(0xFFF4EEE3)
     val Paper2 = Color(0xFFEBE2D2)
     val Card = Color(0xFFFFFDF8)
@@ -22,9 +22,9 @@ object K {
     val DangerSoft = Color(0xFFF6D6CC)
     val Warn = Color(0xFFB86E00)
     val WarnSoft = Color(0xFFF8E4BB)
-    val Safe = Color(0xFF1D7556)
-    val SafeSoft = Color(0xFFCFE7DA)
-    val Muted = Color(0xFF5C6A64)
+    val Safe = Color(0xff2459a8)
+    val SafeSoft = Color(0xffd8e3f4)
+    val Muted = Color(0xff5c6479)
 }
 
 private val Display = FontFamily.Serif
