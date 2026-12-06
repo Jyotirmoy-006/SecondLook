@@ -33,6 +33,12 @@ jobs:
           if [ -n "$KEYSTORE_BASE64" ]; then
             echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/secondlook.jks"
             echo "SECONDLOOK_KEYSTORE=$RUNNER_TEMP/secondlook.jks" >> "$GITHUB_ENV"
+          elif [ ! -f "$HOME/.android/debug.keystore" ]; then
+            # No secret: release falls back to the debug key, which a fresh runner lacks.
+            mkdir -p "$HOME/.android"
+            keytool -genkeypair -v -keystore "$HOME/.android/debug.keystore" -storepass android \
+              -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
           fi
 
       - name: Build release APK
