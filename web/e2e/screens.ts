@@ -1,5 +1,5 @@
 /**
- * Captures screenshots of key screens for the README and the promo video.
+ * Captures screenshots of key screens for the README.
  * Run with: npx tsx e2e/screens.ts  (server must be running on E2E_BASE_URL or :3100)
  */
 import { chromium } from "@playwright/test";

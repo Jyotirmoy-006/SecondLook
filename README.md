@@ -7,7 +7,7 @@ It comes in two parts that share one backend:
 - **Web app.** Paste or upload anything suspicious and get an annotated verdict in English, Hindi or Telugu, with read-aloud.
 - **SecondLook Guard for Android.** It warns you when a scam notification arrives in SMS, WhatsApp or Gmail, and checks every link you tap before it opens.
 
-> **Live demo:** https://secondlook-six.vercel.app · **Android APK:** [secondlook-guard.apk](https://github.com/Jyotirmoy-006/s.promptwar/releases/latest/download/secondlook-guard.apk) ([all releases](../../releases/latest)) · **Demo video:** `<YouTube link>` (1:52, rendered from `video/` with Remotion; narration by the open-source Kokoro voice model)
+> **Live demo:** https://secondlook-six.vercel.app · **Android APK:** [secondlook-guard.apk](https://github.com/Jyotirmoy-006/s.promptwar/releases/latest/download/secondlook-guard.apk) ([all releases](../../releases/latest))
 
 ![SecondLook home](docs/screens/home.png)
 
@@ -135,22 +135,6 @@ Without a Gemini key, SecondLook still works using its rule and link checks, and
 4. Deploy.
 5. In GitHub → Settings → Variables, set `SECONDLOOK_API_URL` to your Vercel URL. Then run **Actions → Release Android APK** to publish the APK.
 
-## Video
-
-`video/` is a [Remotion](https://remotion.dev) project that generates the 70-second ad entirely from code:
-
-- animated scenes in the app's design language
-- real screenshots of the app
-- burned-in captions
-- a voiceover (Gemini TTS if a key is set, otherwise the offline Windows voice)
-- original procedurally synthesised music, so there are no licensing issues
-
-```bash
-cd video && npm install
-npm run voice && npm run music
-npm run render                  # out/secondlook-ad.mp4
-```
-
 ## Business model
 
 - **Free for individuals.** The web checker and Android Guard.
@@ -190,8 +174,7 @@ web/        Next.js app + API (TypeScript, Tailwind v4, Zod, Gemini SDK)
   src/components/     checker, result view, annotated text, recovery wizard
   e2e/                Playwright + axe tests
 android/    SecondLook Guard (Kotlin, Compose, OkHttp, kotlinx.serialization)
-video/      Remotion ad (scenes, voiceover + music generators)
-docs/       screenshots, rendered video
+docs/       screenshots
 ```
 
 ## Licence

@@ -31,10 +31,6 @@ android/captures/
 *.apk
 *.aab
 
-# video renders and generated audio (re-create with npm run voice / npm run music)
-video/out/
-video/public/*.wav
-video/public/voice/*.wav
 
 # os / editors
 .DS_Store
@@ -42,4 +38,7 @@ Thumbs.db
 .vscode/
 .idea/
 *.log
-video/public/footage/
+
+# Local-only: video project and its footage recorder
+video/
+web/e2e/record.ts
